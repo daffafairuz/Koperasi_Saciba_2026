@@ -17,7 +17,15 @@
             selectedAnggotaNama: '',
 
             get persenMargin() {
-                return this.jenisPinjaman === 'BARANG' ? this.marginBarangPersen : 0;
+                if (this.jenisPinjaman === 'BARANG' && this.tenorBulan <= 10){
+                    return this.marginBarangPersen;
+                }
+                else if (this.jenisPinjaman === 'BARANG' && this.tenorBulan > 10){
+                    return this.marginBarangPersen * 2;
+                }
+                else {
+                    return 0;
+                }
             },
             get pokokCents() {
                 return Math.max(0, Math.round((Number(this.pokokPinjaman) || 0) * 100));
