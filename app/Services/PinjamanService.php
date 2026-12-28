@@ -32,13 +32,20 @@ class PinjamanService
     public function cairkanPinjaman(array $data, User $admin): Pinjaman
     {
         return DB::transaction(function () use ($data, $admin): Pinjaman {
-            $anggota = User::query()->findOrFail($data['anggota_id']);
+            $anggota = User::query()->lockForUpdate()->findOrFail($data['anggota_id']);
 
             if (! $anggota->isAktif()) {
                 throw ValidationException::withMessages([
                     'anggota_id' => 'Hanya anggota berstatus AKTIF yang dapat menerima pencairan pinjaman.',
                 ]);
             }
+
+            // Kunci baris pengaturan sebagai mutex ringan agar pengecekan saldo kas & penomoran aman dari race condition di PostgreSQL.
+            $pengaturan = PengaturanKoperasi::query()
+                ->latest('diperbarui_pada')
+                ->latest('created_at')
+                ->lockForUpdate()
+                ->first();
 
             $pokokCents = $this->kasKoperasiService->toCents($data['pokok_pinjaman']);
             $ringkasanKas = $this->kasKoperasiService->ringkasanKas();
@@ -50,26 +57,26 @@ class PinjamanService
             }
 
             $jenisPinjaman = $data['jenis_pinjaman'];
+            $tenor = (int) $data['tenor_bulan'];
             $persenMargin = 0.0;
 
             if ($jenisPinjaman === Pinjaman::JENIS_BARANG) {
-                $pengaturan = PengaturanKoperasi::query()
-                    ->latest('diperbarui_pada')
-                    ->latest('created_at')
-                    ->first();
-
-                $persenMargin = (float) ($pengaturan?->persen_margin_barang ?? 15.00);
+                $persenMarginBase = (float) ($pengaturan?->persen_margin_barang ?? 15.00);
+                // Kebijakan koperasi: Pinjaman Barang dengan tenor > 10 bulan dikenakan 2× margin dasar.
+                $persenMargin = $tenor > 10 ? ($persenMarginBase * 2) : $persenMarginBase;
             }
 
             $marginCents = (int) round($pokokCents * ($persenMargin / 100));
             $totalTagihanCents = $pokokCents + $marginCents;
 
-            $tenor = (int) $data['tenor_bulan'];
             $cicilanDasarCents = intdiv($totalTagihanCents, $tenor);
             $cicilanTerakhirCents = $totalTagihanCents - ($cicilanDasarCents * ($tenor - 1));
 
             $tanggalCair = Carbon::parse($data['tanggal_cair']);
             $nomorPinjaman = $this->generateNomorPinjaman($tanggalCair);
+            $keterangan = isset($data['keterangan']) && trim((string) $data['keterangan']) !== ''
+                ? trim((string) $data['keterangan'])
+                : null;
 
             $pinjaman = Pinjaman::query()->create([
                 'nomor_pinjaman' => $nomorPinjaman,
@@ -87,6 +94,7 @@ class PinjamanService
                 'status' => Pinjaman::STATUS_BERJALAN,
                 'tanggal_cair' => $tanggalCair->toDateString(),
                 'is_migrasi' => false,
+                'keterangan' => $keterangan,
                 'dicairkan_oleh' => $admin->id,
             ]);
 
@@ -120,6 +128,7 @@ class PinjamanService
         $nomorTerakhir = Pinjaman::query()
             ->where('nomor_pinjaman', 'like', $prefix.'%')
             ->orderByDesc('nomor_pinjaman')
+            ->lockForUpdate()
             ->value('nomor_pinjaman');
 
         $urutanBerikutnya = 1;

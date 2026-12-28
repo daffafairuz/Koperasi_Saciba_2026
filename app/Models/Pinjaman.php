@@ -48,6 +48,7 @@ class Pinjaman extends Model
         'status',
         'tanggal_cair',
         'is_migrasi',
+        'keterangan',
         'dicairkan_oleh',
     ];
 

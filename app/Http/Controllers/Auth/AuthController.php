@@ -7,6 +7,8 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -40,6 +42,17 @@ class AuthController extends Controller
         ]);
 
         $normalizedHp = $this->normalizePhoneNumber($validated['no_hp']);
+        $throttleKey = Str::transliterate($normalizedHp.'|'.$request->ip());
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+
+            return back()
+                ->withErrors([
+                    'no_hp' => "Terlalu banyak percobaan login. Silakan coba lagi dalam {$seconds} detik.",
+                ])
+                ->onlyInput('no_hp');
+        }
 
         $isExitedMember = User::query()
             ->where('no_hp', $normalizedHp)
@@ -47,6 +60,8 @@ class AuthController extends Controller
             ->exists();
 
         if ($isExitedMember) {
+            RateLimiter::hit($throttleKey, 60);
+
             return back()
                 ->withErrors([
                     'no_hp' => 'Akun keanggotaan Anda sudah tidak aktif (KELUAR). Hubungi pengurus koperasi untuk informasi lebih lanjut.',
@@ -61,6 +76,7 @@ class AuthController extends Controller
         ];
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            RateLimiter::clear($throttleKey);
             $request->session()->regenerate();
 
             /** @var User $user */
@@ -68,6 +84,8 @@ class AuthController extends Controller
 
             return $this->redirectBasedOnRole($user);
         }
+
+        RateLimiter::hit($throttleKey, 60);
 
         return back()
             ->withErrors([

@@ -55,6 +55,12 @@
                             &middot; Dicairkan oleh: {{ $pinjaman->dicairkanOleh->nama_lengkap }}
                         @endif
                     </p>
+                    @if ($pinjaman->keterangan)
+                        <p class="mt-2.5 inline-flex items-start gap-2 rounded-xl bg-zinc-50 border border-zinc-200/80 px-3 py-2 text-xs text-zinc-600">
+                            <span class="font-semibold text-zinc-700 shrink-0">Keterangan:</span>
+                            <span>{{ $pinjaman->keterangan }}</span>
+                        </p>
+                    @endif
                 </div>
 
                 <div class="rounded-xl bg-zinc-50 border border-zinc-200/80 px-4 py-3 text-right shrink-0">

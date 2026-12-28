@@ -12,20 +12,22 @@
             tenorBulan: Number(@js(old('tenor_bulan', 10))) || 1,
             marginBarangPersen: {{ number_format($persenMarginBarang, 2, '.', '') }},
             maxKas: {{ number_format($totalKasKoperasiAngka, 2, '.', '') }},
+            keterangan: @js(old('keterangan', '')),
             confirmModalOpen: false,
             isSubmitting: false,
             selectedAnggotaNama: '',
 
+            get isExtendedMargin() {
+                return this.jenisPinjaman === 'BARANG' && this.tenorValid > 10;
+            },
             get persenMargin() {
-                if (this.jenisPinjaman === 'BARANG' && this.tenorBulan <= 10){
+                if (this.jenisPinjaman === 'BARANG' && this.tenorValid <= 10) {
                     return this.marginBarangPersen;
                 }
-                else if (this.jenisPinjaman === 'BARANG' && this.tenorBulan > 10){
-                    return this.marginBarangPersen * 2;
+                if (this.jenisPinjaman === 'BARANG' && this.tenorValid > 10) {
+                    return Number((this.marginBarangPersen * 2).toFixed(2));
                 }
-                else {
-                    return 0;
-                }
+                return 0;
             },
             get pokokCents() {
                 return Math.max(0, Math.round((Number(this.pokokPinjaman) || 0) * 100));
@@ -141,7 +143,7 @@
                                 class="mt-1.5 block w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition"
                             >
                                 <option value="{{ \App\Models\Pinjaman::JENIS_UANG }}">Pinjaman Uang (Margin 0% Syariah)</option>
-                                <option value="{{ \App\Models\Pinjaman::JENIS_BARANG }}">Pinjaman Barang (Margin {{ number_format($persenMarginBarang, 2, ',', '.') }}%)</option>
+                                <option value="{{ \App\Models\Pinjaman::JENIS_BARANG }}">Pinjaman Barang (Margin {{ number_format($persenMarginBarang, 2, ',', '.') }}% &le;10 bln / {{ number_format($persenMarginBarang * 2, 2, ',', '.') }}% &gt;10 bln)</option>
                             </select>
                         </div>
 
@@ -199,7 +201,7 @@
                                 x-model.number="tenorBulan"
                                 class="mt-1.5 block w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 font-mono tabular-nums text-sm text-zinc-950 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition"
                             >
-                            <p class="mt-1 text-xs text-zinc-500">Rentang 1 s.d. 60 bulan.</p>
+                            <p class="mt-1 text-xs text-zinc-500">Rentang 1 s.d. 60 bulan. Tenor &gt; 10 bln (Barang): 2&times; margin.</p>
                         </div>
                     </div>
 
@@ -210,6 +212,7 @@
                             name="keterangan"
                             rows="2"
                             maxlength="500"
+                            x-model="keterangan"
                             placeholder="Catatan opsional terkait pencairan..."
                             class="mt-1.5 block w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-950 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition"
                         >{{ old('keterangan') }}</textarea>
@@ -279,6 +282,7 @@
                     <div class="flex items-center justify-between gap-2">
                         <dt class="text-zinc-400">
                             Margin (<span class="font-mono tabular-nums" x-text="persenMargin"></span>%)
+                            <span x-show="isExtendedMargin" x-cloak class="ml-1 inline-flex items-center rounded-md bg-amber-500/15 border border-amber-400/25 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-300">2x Tenor &gt;10</span>
                         </dt>
                         <dd class="font-mono tabular-nums font-semibold text-amber-300" x-text="formatRp(marginCents)"></dd>
                     </div>
@@ -365,10 +369,21 @@
                         <dd class="font-mono tabular-nums font-semibold text-zinc-950" x-text="formatRp(pokokCents)"></dd>
                     </div>
                     <div class="flex items-center justify-between gap-3">
+                        <dt class="text-xs text-zinc-500">Margin</dt>
+                        <dd class="font-mono tabular-nums font-semibold text-zinc-900">
+                            <span x-text="persenMargin"></span>% &middot; <span x-text="formatRp(marginCents)"></span>
+                            <span x-show="isExtendedMargin" x-cloak class="ml-1 inline-flex items-center rounded-md bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">2x</span>
+                        </dd>
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
                         <dt class="text-xs text-zinc-500">Tenor &amp; Cicilan/Bln</dt>
                         <dd class="font-mono tabular-nums font-semibold text-zinc-900">
                             <span x-text="tenorValid"></span> bln &middot; <span x-text="formatRp(cicilanDasarCents)"></span>
                         </dd>
+                    </div>
+                    <div x-show="keterangan.trim() !== ''" x-cloak class="flex items-start justify-between gap-3">
+                        <dt class="text-xs text-zinc-500 shrink-0">Keterangan</dt>
+                        <dd class="text-right text-xs text-zinc-700 break-words max-w-[60%]" x-text="keterangan.trim()"></dd>
                     </div>
                     <div class="pt-2.5 border-t border-zinc-200 flex items-center justify-between gap-3">
                         <dt class="text-xs font-semibold uppercase tracking-wider text-zinc-600">Total Tagihan Akhir</dt>

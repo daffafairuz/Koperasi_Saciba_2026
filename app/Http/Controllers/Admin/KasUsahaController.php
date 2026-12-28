@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\PengaturanKoperasi;
 use App\Models\TransaksiKasUsaha;
 use App\Services\KasKoperasiService;
 use Carbon\Carbon;
@@ -126,6 +127,13 @@ class KasUsahaController extends Controller
             $nominalCents = $this->kasKoperasiService->toCents($validated['nominal']);
 
             if ($validated['jenis_arus'] === TransaksiKasUsaha::ARUS_KELUAR) {
+                // Kunci baris pengaturan sebagai mutex ringan agar pengecekan saldo kas aman dari race condition di PostgreSQL.
+                PengaturanKoperasi::query()
+                    ->latest('diperbarui_pada')
+                    ->latest('created_at')
+                    ->lockForUpdate()
+                    ->first();
+
                 $ringkasanKas = $this->kasKoperasiService->ringkasanKas();
 
                 if ($nominalCents > $ringkasanKas['total_kas_koperasi_cents']) {
@@ -165,6 +173,7 @@ class KasUsahaController extends Controller
         $nomorTerakhir = TransaksiKasUsaha::query()
             ->where('nomor_transaksi', 'like', $prefix.'%')
             ->orderByDesc('nomor_transaksi')
+            ->lockForUpdate()
             ->value('nomor_transaksi');
 
         $urutanBerikutnya = 1;

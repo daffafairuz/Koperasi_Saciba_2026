@@ -157,6 +157,7 @@ class PembayaranService
 
             $simpanan = SimpananAnggota::query()
                 ->where('anggota_id', $anggota->id)
+                ->lockForUpdate()
                 ->firstOrFail();
 
             $pengaturan = PengaturanKoperasi::query()
@@ -189,6 +190,10 @@ class PembayaranService
             $tambahanSwCents = 0;
             $periodeSwLunasTerbaru = null;
             $pinjamanTerdampak = [];
+            $seenSimpananPokok = false;
+            $seenTagihanSwIds = [];
+            $seenPeriodeAdvance = [];
+            $seenCicilanIds = [];
 
             foreach ($data['items'] as $index => $item) {
                 $jenis = $item['jenis_pembayaran'];
@@ -201,6 +206,13 @@ class PembayaranService
                 }
 
                 if ($jenis === DetailPembayaran::JENIS_SIMPANAN_POKOK) {
+                    if ($seenSimpananPokok) {
+                        throw ValidationException::withMessages([
+                            "items.{$index}.jenis_pembayaran" => 'Item pembayaran Simpanan Pokok tidak boleh dikirim lebih dari satu kali dalam satu struk.',
+                        ]);
+                    }
+                    $seenSimpananPokok = true;
+
                     if ($simpanan->status_simpanan_pokok === SimpananAnggota::STATUS_POKOK_LUNAS) {
                         throw ValidationException::withMessages([
                             "items.{$index}.nominal_bayar" => 'Simpanan Pokok anggota ini sudah berstatus LUNAS.',
@@ -237,9 +249,18 @@ class PembayaranService
                     $tagihan = null;
 
                     if (! empty($item['tagihan_sw_id'])) {
+                        $tagihanSwId = (string) $item['tagihan_sw_id'];
+                        if (isset($seenTagihanSwIds[$tagihanSwId])) {
+                            throw ValidationException::withMessages([
+                                "items.{$index}.tagihan_sw_id" => 'Tagihan Simpanan Wajib yang sama tidak boleh dikirim lebih dari satu kali dalam satu struk.',
+                            ]);
+                        }
+                        $seenTagihanSwIds[$tagihanSwId] = true;
+
                         $tagihan = TagihanSimpananWajib::query()
-                            ->where('id', $item['tagihan_sw_id'])
+                            ->where('id', $tagihanSwId)
                             ->where('anggota_id', $anggota->id)
+                            ->lockForUpdate()
                             ->first();
 
                         if ($tagihan === null) {
@@ -250,24 +271,35 @@ class PembayaranService
                     } elseif (! empty($item['periode_advance'])) {
                         $periodeAdvance = trim((string) $item['periode_advance']);
 
+                        if (isset($seenPeriodeAdvance[$periodeAdvance])) {
+                            throw ValidationException::withMessages([
+                                "items.{$index}.periode_advance" => "Periode bayar di muka ({$periodeAdvance}) tidak boleh dikirim lebih dari satu kali dalam satu struk.",
+                            ]);
+                        }
+                        $seenPeriodeAdvance[$periodeAdvance] = true;
+
                         if (preg_match('/^(\d{4})(0[1-9]|1[0-2])$/', $periodeAdvance) !== 1) {
                             throw ValidationException::withMessages([
                                 "items.{$index}.periode_advance" => "Format periode bayar di muka ({$periodeAdvance}) tidak valid.",
                             ]);
                         }
 
-                        $tagihan = TagihanSimpananWajib::query()->firstOrCreate(
-                            [
+                        $tagihan = TagihanSimpananWajib::query()
+                            ->where('anggota_id', $anggota->id)
+                            ->where('periode', $periodeAdvance)
+                            ->lockForUpdate()
+                            ->first();
+
+                        if ($tagihan === null) {
+                            $tagihan = TagihanSimpananWajib::query()->create([
                                 'anggota_id' => $anggota->id,
                                 'periode' => $periodeAdvance,
-                            ],
-                            [
                                 'nominal_tagihan' => $nominalSwAktif,
                                 'nominal_terbayar' => '0.00',
                                 'status' => TagihanSimpananWajib::STATUS_BELUM_BAYAR,
                                 'tanggal_lunas' => null,
-                            ],
-                        );
+                            ]);
+                        }
                     } else {
                         throw ValidationException::withMessages([
                             "items.{$index}.jenis_pembayaran" => 'Item Simpanan Wajib memerlukan ID tagihan atau periode bayar di muka.',
@@ -319,9 +351,20 @@ class PembayaranService
                 }
 
                 if ($jenis === DetailPembayaran::JENIS_CICILAN_PINJAMAN) {
+                    $cicilanId = (string) ($item['cicilan_pinjaman_id'] ?? '');
+                    if ($cicilanId !== '' && isset($seenCicilanIds[$cicilanId])) {
+                        throw ValidationException::withMessages([
+                            "items.{$index}.cicilan_pinjaman_id" => 'Cicilan pinjaman yang sama tidak boleh dikirim lebih dari satu kali dalam satu struk.',
+                        ]);
+                    }
+                    if ($cicilanId !== '') {
+                        $seenCicilanIds[$cicilanId] = true;
+                    }
+
                     $cicilan = CicilanPinjaman::query()
                         ->with('pinjaman')
-                        ->where('id', $item['cicilan_pinjaman_id'] ?? '')
+                        ->where('id', $cicilanId)
+                        ->lockForUpdate()
                         ->first();
 
                     if ($cicilan === null || $cicilan->pinjaman->anggota_id !== $anggota->id) {
@@ -425,6 +468,7 @@ class PembayaranService
         $nomorTerakhir = PembayaranAnggota::query()
             ->where('nomor_transaksi', 'like', $prefix.'%')
             ->orderByDesc('nomor_transaksi')
+            ->lockForUpdate()
             ->value('nomor_transaksi');
 
         $urutanBerikutnya = 1;

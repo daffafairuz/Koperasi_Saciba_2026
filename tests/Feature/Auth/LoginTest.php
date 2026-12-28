@@ -122,4 +122,29 @@ class LoginTest extends TestCase
         $response->assertRedirect(route('login'));
         $this->assertGuest();
     }
+
+    public function test_login_dibatasi_rate_limiting_setelah_5_percobaan_gagal(): void
+    {
+        for ($i = 0; $i < 5; $i++) {
+            $this->from(route('login'))
+                ->post(route('login.process'), [
+                    'no_hp' => '081200000101',
+                    'password' => 'salah-terus',
+                ])
+                ->assertSessionHasErrors('no_hp');
+        }
+
+        $response = $this->from(route('login'))->post(route('login.process'), [
+            'no_hp' => '081200000101',
+            'password' => 'password',
+        ]);
+
+        $response->assertRedirect(route('login'));
+        $response->assertSessionHasErrors('no_hp');
+        $this->assertStringContainsString(
+            'Terlalu banyak percobaan login',
+            (string) session('errors')->first('no_hp'),
+        );
+        $this->assertGuest();
+    }
 }

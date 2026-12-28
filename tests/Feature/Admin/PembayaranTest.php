@@ -219,4 +219,38 @@ class PembayaranTest extends TestCase
         $this->actingAs($siti)->get(route('admin.pembayaran.index'))->assertForbidden();
         $this->actingAs($siti)->get(route('admin.pembayaran.kewajiban', $siti))->assertForbidden();
     }
+
+    public function test_pembayaran_menolak_duplikasi_item_dalam_satu_struk(): void
+    {
+        $admin = User::query()->where('nomor_anggota', 'K.10.001')->firstOrFail();
+        $siti = User::query()->where('nomor_anggota', 'K.10.101')->firstOrFail();
+        $tagihanJul = TagihanSimpananWajib::query()
+            ->where('anggota_id', $siti->id)
+            ->where('periode', '202607')
+            ->firstOrFail();
+
+        $this->actingAs($admin)
+            ->post(route('admin.pembayaran.store'), [
+                'anggota_id' => $siti->id,
+                'tanggal_bayar' => '2026-11-24',
+                'metode_bayar' => PembayaranAnggota::METODE_TUNAI,
+                'items' => [
+                    [
+                        'jenis_pembayaran' => DetailPembayaran::JENIS_SIMPANAN_WAJIB,
+                        'tagihan_sw_id' => $tagihanJul->id,
+                        'nominal_bayar' => 25000,
+                    ],
+                    [
+                        'jenis_pembayaran' => DetailPembayaran::JENIS_SIMPANAN_WAJIB,
+                        'tagihan_sw_id' => $tagihanJul->id,
+                        'nominal_bayar' => 25000,
+                    ],
+                ],
+            ])
+            ->assertSessionHasErrors('items.1.tagihan_sw_id');
+
+        $tagihanJul->refresh();
+        $this->assertSame('0.00', (string) $tagihanJul->nominal_terbayar);
+        $this->assertSame(TagihanSimpananWajib::STATUS_BELUM_BAYAR, $tagihanJul->status);
+    }
 }

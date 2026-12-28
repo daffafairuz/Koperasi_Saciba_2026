@@ -155,4 +155,64 @@ class PinjamanTest extends TestCase
         $this->actingAs($anggota)->get(route('admin.pinjaman.index'))->assertForbidden();
         $this->actingAs($anggota)->get(route('admin.pinjaman.create'))->assertForbidden();
     }
+
+    public function test_pencairan_pinjaman_barang_tenor_diatas_10_bulan_mengenakan_margin_dua_kali_dan_menyimpan_keterangan(): void
+    {
+        $admin = User::query()->where('nomor_anggota', 'K.10.001')->firstOrFail();
+        $siti = User::query()->where('nomor_anggota', 'K.10.101')->firstOrFail();
+
+        $response = $this->actingAs($admin)->post(route('admin.pinjaman.store'), [
+            'anggota_id' => $siti->id,
+            'jenis_pinjaman' => Pinjaman::JENIS_BARANG,
+            'nama_barang' => 'Sepeda Listrik Uwinfly',
+            'pokok_pinjaman' => 4000000,
+            'tenor_bulan' => 12,
+            'tanggal_cair' => '2026-11-24',
+            'keterangan' => 'Pembelian unit warna hitam untuk operasional kerja.',
+        ]);
+
+        $pinjaman = Pinjaman::query()->where('anggota_id', $siti->id)->firstOrFail();
+        $response->assertRedirect(route('admin.pinjaman.show', $pinjaman));
+
+        // Margin dasar 15% x 2 = 30% -> 4.000.000 + 1.200.000 = 5.200.000
+        $this->assertSame('30.00', (string) $pinjaman->persen_margin);
+        $this->assertSame('5200000.00', (string) $pinjaman->total_tagihan);
+        $this->assertSame('5200000.00', (string) $pinjaman->sisa_tagihan);
+        $this->assertSame('Pembelian unit warna hitam untuk operasional kerja.', $pinjaman->keterangan);
+
+        $cicilanList = CicilanPinjaman::query()
+            ->where('pinjaman_id', $pinjaman->id)
+            ->orderBy('cicilan_ke')
+            ->get();
+
+        $this->assertCount(12, $cicilanList);
+        $sumCicilanCents = $cicilanList->sum(fn (CicilanPinjaman $c): int => (int) round(((float) $c->nominal_tagihan) * 100));
+        $this->assertSame(520000000, $sumCicilanCents);
+
+        $this->actingAs($admin)
+            ->get(route('admin.pinjaman.show', $pinjaman))
+            ->assertOk()
+            ->assertSee('30,00%')
+            ->assertSee('Pembelian unit warna hitam untuk operasional kerja.');
+    }
+
+    public function test_pencairan_pinjaman_barang_tenor_tepat_10_bulan_tetap_memakai_margin_dasar_satu_kali(): void
+    {
+        $admin = User::query()->where('nomor_anggota', 'K.10.001')->firstOrFail();
+        $siti = User::query()->where('nomor_anggota', 'K.10.101')->firstOrFail();
+
+        $this->actingAs($admin)->post(route('admin.pinjaman.store'), [
+            'anggota_id' => $siti->id,
+            'jenis_pinjaman' => Pinjaman::JENIS_BARANG,
+            'nama_barang' => 'Mesin Cuci Samsung',
+            'pokok_pinjaman' => 2000000,
+            'tenor_bulan' => 10,
+            'tanggal_cair' => '2026-11-24',
+        ]);
+
+        $pinjaman = Pinjaman::query()->where('anggota_id', $siti->id)->firstOrFail();
+        $this->assertSame('15.00', (string) $pinjaman->persen_margin);
+        $this->assertSame('2300000.00', (string) $pinjaman->total_tagihan);
+        $this->assertNull($pinjaman->keterangan);
+    }
 }

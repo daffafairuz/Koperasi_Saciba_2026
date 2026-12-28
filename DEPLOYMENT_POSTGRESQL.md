@@ -78,6 +78,11 @@ SESSION_ENCRYPT=true
 SESSION_SECURE_COOKIE=true
 QUEUE_CONNECTION=database
 CACHE_STORE=database
+
+# Akun Admin Awal untuk UserSeeder (opsional — gunakan password kuat di produksi)
+SEED_ADMIN_NAME="Nama Pengurus Admin"
+SEED_ADMIN_PHONE=08XXXXXXXXXX
+SEED_ADMIN_PASSWORD=GANTI_PASSWORD_ADMIN_KUAT
 ```
 
 > **Catatan Kompatibilitas:** Seluruh file migration (`UUID`, `decimal(15, 2)`, `string` status/jenis tanpa `ALTER TYPE` enum vendor-spesifik) dan seluruh query builder (`LOWER(...) LIKE`, `CASE WHEN`, `Carbon`) sudah dirancang **100% portabel** dari SQLite ke PostgreSQL tanpa perlu mengubah kode aplikasi.
