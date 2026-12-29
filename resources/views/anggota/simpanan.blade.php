@@ -5,40 +5,39 @@
 @section('content')
     <div class="space-y-6">
         <div>
-            <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-600">Dompet Keanggotaan</p>
-            <h1 class="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-zinc-950">Simpanan Saya</h1>
-            <p class="text-sm text-zinc-500 mt-0.5">Rekap Simpanan Pokok, Simpanan Wajib, dan status tagihan bulanan Anda.</p>
+            <h1 class="font-display text-2xl font-semibold text-text-main">Simpanan Saya</h1>
+            <p class="text-sm text-text-muted mt-0.5">Rekap Simpanan Pokok, Simpanan Wajib, dan status tagihan bulanan Anda.</p>
         </div>
 
-        {{-- Bento Grid Ringkasan Simpanan --}}
+        {{-- Kartu Ringkasan Simpanan --}}
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="rounded-2xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-emerald-950 text-white border border-emerald-500/20 p-5 shadow-xs">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Total Simpanan Akhir</p>
-                <p class="mt-2.5 font-mono tabular-nums text-2xl font-bold text-emerald-400">
+            <div class="bg-surface-card border border-surface-border rounded-xl p-5">
+                <p class="text-xs font-medium text-text-muted">Total Simpanan Akhir</p>
+                <p class="mt-2 text-2xl font-semibold tabular-nums text-text-main">
                     {{ format_rupiah($simpanan?->total_simpanan_akhir ?? 0) }}
                 </p>
-                <p class="mt-2 text-xs text-zinc-400">
-                    SW terakhir: <span class="font-medium text-zinc-200">{{ format_periode($simpanan?->periode_sw_terakhir) }}</span>
+                <p class="mt-1.5 text-xs text-text-muted">
+                    SW terakhir: {{ format_periode($simpanan?->periode_sw_terakhir) }}
                 </p>
             </div>
 
-            <div class="rounded-2xl bg-white border border-zinc-200/80 p-5 shadow-xs">
+            <div class="bg-surface-card border border-surface-border rounded-xl p-5">
                 <div class="flex items-center justify-between gap-2">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Simpanan Pokok</p>
+                    <p class="text-xs font-medium text-text-muted">Simpanan Pokok</p>
                     @if ($simpanan?->status_simpanan_pokok === \App\Models\SimpananAnggota::STATUS_POKOK_LUNAS)
-                        <span class="inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                        <span class="inline-flex items-center rounded-md bg-status-success-bg px-2 py-0.5 text-xs font-medium text-status-success-text">
                             LUNAS
                         </span>
                     @else
-                        <span class="inline-flex items-center rounded-full bg-rose-500/10 border border-rose-500/20 px-2 py-0.5 text-[10px] font-semibold text-rose-700">
+                        <span class="inline-flex items-center rounded-md bg-status-danger-bg px-2 py-0.5 text-xs font-medium text-status-danger-text">
                             BELUM BAYAR
                         </span>
                     @endif
                 </div>
-                <p class="mt-2.5 font-mono tabular-nums text-xl font-bold text-zinc-950">
+                <p class="mt-2 text-2xl font-semibold tabular-nums text-text-main">
                     {{ format_rupiah($simpanan?->nominal_simpanan_pokok ?? 0) }}
                 </p>
-                <p class="mt-1.5 text-xs text-zinc-500 tabular-nums">
+                <p class="mt-1.5 text-xs text-text-muted tabular-nums">
                     @if ($simpanan?->tanggal_lunas_pokok)
                         Lunas {{ $simpanan->tanggal_lunas_pokok->translatedFormat('d M Y') }}
                     @else
@@ -47,54 +46,53 @@
                 </p>
             </div>
 
-            <div class="rounded-2xl bg-white border border-zinc-200/80 p-5 shadow-xs">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Saldo SW Awal</p>
-                <p class="mt-2.5 font-mono tabular-nums text-xl font-bold text-zinc-950">
+            <div class="bg-surface-card border border-surface-border rounded-xl p-5">
+                <p class="text-xs font-medium text-text-muted">Saldo SW Awal</p>
+                <p class="mt-2 text-2xl font-semibold tabular-nums text-text-main">
                     {{ format_rupiah($simpanan?->saldo_sw_awal ?? 0) }}
                 </p>
-                <p class="mt-1.5 text-xs text-zinc-500">Saldo tutup buku migrasi Excel.</p>
+                <p class="mt-1.5 text-xs text-text-muted">Saldo pindahan tutup buku.</p>
             </div>
 
-            <div class="rounded-2xl bg-white border border-zinc-200/80 p-5 shadow-xs">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Total SW Berjalan</p>
-                <p class="mt-2.5 font-mono tabular-nums text-xl font-bold text-zinc-950">
+            <div class="bg-surface-card border border-surface-border rounded-xl p-5">
+                <p class="text-xs font-medium text-text-muted">Total Simpanan Wajib</p>
+                <p class="mt-2 text-2xl font-semibold tabular-nums text-text-main">
                     {{ format_rupiah($simpanan?->total_simpanan_wajib ?? 0) }}
                 </p>
-                <p class="mt-1.5 text-xs text-zinc-500 tabular-nums">
-                    <span class="text-emerald-700 font-semibold">{{ $jumlahLunas }}</span> lunas &middot;
-                    <span class="{{ $jumlahBelumLunas > 0 ? 'text-rose-600 font-semibold' : 'text-zinc-500' }}">{{ $jumlahBelumLunas }}</span> belum lunas
+                <p class="mt-1.5 text-xs text-text-muted tabular-nums">
+                    {{ $jumlahLunas }} lunas &middot; {{ $jumlahBelumLunas }} belum lunas
                 </p>
             </div>
         </section>
 
         {{-- Daftar Tagihan Simpanan Wajib --}}
-        <section class="rounded-2xl bg-white border border-zinc-200/80 shadow-xs overflow-hidden">
-            <div class="px-5 py-4 border-b border-zinc-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <section class="bg-surface-card border border-surface-border rounded-xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-surface-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>
-                    <h2 class="text-sm sm:text-base font-bold tracking-tight text-zinc-950">Daftar Tagihan Simpanan Wajib</h2>
-                    <p class="text-xs text-zinc-500">Diurutkan dari periode terbaru ke terlama.</p>
+                    <h2 class="font-display text-lg font-semibold text-text-main">Daftar Tagihan Simpanan Wajib</h2>
+                    <p class="text-xs text-text-muted">Diurutkan dari periode terbaru ke terlama.</p>
                 </div>
                 @if ($jumlahBelumLunas > 0)
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 px-3 py-1 text-xs font-semibold text-rose-700 self-start sm:self-auto">
+                    <span class="inline-flex items-center gap-1.5 rounded-md bg-status-danger-bg px-2.5 py-1 text-xs font-medium text-status-danger-text self-start sm:self-auto">
                         <span>Tunggakan:</span>
-                        <span class="font-mono tabular-nums">{{ format_rupiah($totalTunggakanSw) }}</span>
+                        <span class="tabular-nums font-semibold">{{ format_rupiah($totalTunggakanSw) }}</span>
                     </span>
                 @endif
             </div>
 
             @if ($daftarTagihanSw->isEmpty())
-                <div class="p-10 text-center text-sm text-zinc-500">
+                <div class="p-8 text-center text-sm text-text-muted">
                     Belum ada tagihan Simpanan Wajib yang tercatat.
                 </div>
             @else
-                {{-- Mobile Card List --}}
-                <div class="sm:hidden divide-y divide-zinc-100">
+                {{-- Tampilan Mobile --}}
+                <div class="sm:hidden divide-y divide-surface-border">
                     @foreach ($daftarTagihanSw as $tagihan)
                         @php
                             $badgeClass = match ($tagihan->status) {
-                                \App\Models\TagihanSimpananWajib::STATUS_LUNAS => 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
-                                \App\Models\TagihanSimpananWajib::STATUS_SEBAGIAN => 'bg-amber-500/10 text-amber-700 border-amber-500/20',
-                                default => 'bg-rose-500/10 text-rose-700 border-rose-500/20',
+                                \App\Models\TagihanSimpananWajib::STATUS_LUNAS => 'bg-status-success-bg text-status-success-text',
+                                \App\Models\TagihanSimpananWajib::STATUS_SEBAGIAN => 'bg-status-warning-bg text-status-warning-text',
+                                default => 'bg-status-danger-bg text-status-danger-text',
                             };
                             $badgeLabel = match ($tagihan->status) {
                                 \App\Models\TagihanSimpananWajib::STATUS_LUNAS => 'LUNAS',
@@ -105,28 +103,28 @@
                         <div class="p-4 space-y-2">
                             <div class="flex items-center justify-between gap-2">
                                 <div>
-                                    <p class="text-sm font-semibold text-zinc-950">{{ format_periode($tagihan->periode) }}</p>
-                                    <p class="font-mono tabular-nums text-[11px] text-zinc-400">{{ $tagihan->periode }}</p>
+                                    <p class="text-sm font-semibold text-text-main">{{ format_periode($tagihan->periode) }}</p>
+                                    <p class="tabular-nums text-xs text-text-muted">{{ $tagihan->periode }}</p>
                                 </div>
-                                <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold {{ $badgeClass }}">
+                                <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $badgeClass }}">
                                     {{ $badgeLabel }}
                                 </span>
                             </div>
                             <div class="flex items-center justify-between text-xs pt-1">
-                                <span class="text-zinc-500">Tagihan <span class="font-mono tabular-nums font-medium text-zinc-800">{{ format_rupiah($tagihan->nominal_tagihan) }}</span></span>
-                                <span class="text-zinc-500">Terbayar <span class="font-mono tabular-nums font-semibold text-emerald-700">{{ format_rupiah($tagihan->nominal_terbayar) }}</span></span>
+                                <span class="text-text-muted">Tagihan <span class="tabular-nums font-medium text-text-main">{{ format_rupiah($tagihan->nominal_tagihan) }}</span></span>
+                                <span class="text-text-muted">Terbayar <span class="tabular-nums font-medium text-status-success-text">{{ format_rupiah($tagihan->nominal_terbayar) }}</span></span>
                             </div>
                             @if ($tagihan->tanggal_lunas)
-                                <p class="text-[11px] text-zinc-400 tabular-nums">Lunas {{ $tagihan->tanggal_lunas->translatedFormat('d M Y') }}</p>
+                                <p class="text-xs text-text-muted tabular-nums">Lunas {{ $tagihan->tanggal_lunas->translatedFormat('d M Y') }}</p>
                             @endif
                         </div>
                     @endforeach
                 </div>
 
-                {{-- Desktop Table --}}
+                {{-- Tabel Desktop --}}
                 <div class="hidden sm:block overflow-x-auto">
-                    <table class="min-w-full divide-y divide-zinc-200/80 text-sm">
-                        <thead class="bg-zinc-50/80 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                    <table class="min-w-full divide-y divide-surface-border text-sm">
+                        <thead class="bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted">
                             <tr>
                                 <th class="px-5 py-3 text-left">Periode</th>
                                 <th class="px-5 py-3 text-right">Tagihan</th>
@@ -136,13 +134,13 @@
                                 <th class="px-5 py-3 text-left">Tanggal Lunas</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-zinc-100 bg-white">
+                        <tbody class="divide-y divide-surface-border bg-surface-card">
                             @foreach ($daftarTagihanSw as $tagihan)
                                 @php
                                     $badgeClass = match ($tagihan->status) {
-                                        \App\Models\TagihanSimpananWajib::STATUS_LUNAS => 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
-                                        \App\Models\TagihanSimpananWajib::STATUS_SEBAGIAN => 'bg-amber-500/10 text-amber-700 border-amber-500/20',
-                                        default => 'bg-rose-500/10 text-rose-700 border-rose-500/20',
+                                        \App\Models\TagihanSimpananWajib::STATUS_LUNAS => 'bg-status-success-bg text-status-success-text',
+                                        \App\Models\TagihanSimpananWajib::STATUS_SEBAGIAN => 'bg-status-warning-bg text-status-warning-text',
+                                        default => 'bg-status-danger-bg text-status-danger-text',
                                     };
                                     $badgeLabel = match ($tagihan->status) {
                                         \App\Models\TagihanSimpananWajib::STATUS_LUNAS => 'LUNAS',
@@ -150,26 +148,26 @@
                                         default => 'BELUM BAYAR',
                                     };
                                 @endphp
-                                <tr class="hover:bg-zinc-50/70 transition">
+                                <tr class="hover:bg-slate-50/70 transition-colors">
                                     <td class="px-5 py-3.5 whitespace-nowrap">
-                                        <p class="font-semibold text-zinc-950">{{ format_periode($tagihan->periode) }}</p>
-                                        <p class="font-mono tabular-nums text-[11px] text-zinc-400">{{ $tagihan->periode }}</p>
+                                        <p class="font-medium text-text-main">{{ format_periode($tagihan->periode) }}</p>
+                                        <p class="tabular-nums text-xs text-text-muted">{{ $tagihan->periode }}</p>
                                     </td>
-                                    <td class="px-5 py-3.5 text-right font-mono tabular-nums text-zinc-700 whitespace-nowrap">
+                                    <td class="px-5 py-3.5 text-right tabular-nums text-text-main whitespace-nowrap">
                                         {{ format_rupiah($tagihan->nominal_tagihan) }}
                                     </td>
-                                    <td class="px-5 py-3.5 text-right font-mono tabular-nums font-semibold text-emerald-700 whitespace-nowrap">
+                                    <td class="px-5 py-3.5 text-right tabular-nums font-medium text-status-success-text whitespace-nowrap">
                                         {{ format_rupiah($tagihan->nominal_terbayar) }}
                                     </td>
-                                    <td class="px-5 py-3.5 text-right font-mono tabular-nums font-medium {{ (float) $tagihan->sisa_tagihan > 0 ? 'text-rose-600' : 'text-zinc-400' }} whitespace-nowrap">
+                                    <td class="px-5 py-3.5 text-right tabular-nums font-medium {{ (float) $tagihan->sisa_tagihan > 0 ? 'text-status-danger-text' : 'text-text-muted' }} whitespace-nowrap">
                                         {{ format_rupiah($tagihan->sisa_tagihan) }}
                                     </td>
                                     <td class="px-5 py-3.5 text-center whitespace-nowrap">
-                                        <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold {{ $badgeClass }}">
+                                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $badgeClass }}">
                                             {{ $badgeLabel }}
                                         </span>
                                     </td>
-                                    <td class="px-5 py-3.5 text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                                    <td class="px-5 py-3.5 text-xs text-text-muted tabular-nums whitespace-nowrap">
                                         {{ $tagihan->tanggal_lunas ? $tagihan->tanggal_lunas->translatedFormat('d M Y') : '-' }}
                                     </td>
                                 </tr>

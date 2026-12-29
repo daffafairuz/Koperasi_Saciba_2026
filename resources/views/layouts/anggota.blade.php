@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -17,12 +17,27 @@
             tailwind.config = {
                 theme: {
                     extend: {
-                        fontFamily: {
-                            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-                            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                        colors: {
+                            'brand-primary': '#1E293B',
+                            'brand-primary-hover': '#0F172A',
+                            'brand-secondary': '#0D9488',
+                            'brand-secondary-hover': '#0F766E',
+                            'brand-accent': '#EAB308',
+                            'surface-bg': '#F8FAFC',
+                            'surface-card': '#FFFFFF',
+                            'surface-border': '#E2E8F0',
+                            'text-main': '#0F172A',
+                            'text-muted': '#64748B',
+                            'status-success-text': '#0F766E',
+                            'status-success-bg': '#F0FDFA',
+                            'status-warning-text': '#B45309',
+                            'status-warning-bg': '#FFFBEB',
+                            'status-danger-text': '#B91C1C',
+                            'status-danger-bg': '#FEF2F2',
                         },
-                        boxShadow: {
-                            xs: '0 1px 2px 0 rgb(9 9 11 / 0.04)',
+                        fontFamily: {
+                            display: ['"Outfit"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
                         },
                     },
                 },
@@ -33,17 +48,21 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
         body {
+            background-color: #F8FAFC;
+            color: #0F172A;
             font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
-        .font-mono {
-            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+            letter-spacing: -0.025em;
         }
         [x-cloak] {
             display: none !important;
         }
     </style>
 </head>
-<body class="min-h-screen bg-zinc-50 text-zinc-900 antialiased selection:bg-emerald-500/20 selection:text-emerald-900">
+<body class="min-h-screen bg-surface-bg text-text-main antialiased">
     @php
         $user = auth()->user();
         $navItems = [
@@ -54,13 +73,13 @@
         ];
     @endphp
 
-    {{-- Frosted Glass Top Header & Desktop Segmented Nav --}}
-    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 border-b border-zinc-200/80">
+    {{-- Header Utama Portal Anggota --}}
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-surface-border">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-3">
                 <a href="{{ route('anggota.dashboard') }}" class="flex items-center gap-2.5 min-w-0">
-                    <div class="h-9 w-9 rounded-xl bg-zinc-950 text-emerald-400 flex items-center justify-center shrink-0 shadow-xs ring-1 ring-emerald-500/20">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <div class="h-9 w-9 rounded-lg bg-brand-primary text-white flex items-center justify-center shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 21h18" />
                             <path d="M3 10h18" />
                             <path d="M5 6l7-3 7 3" />
@@ -72,37 +91,33 @@
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-sm font-bold tracking-tight text-zinc-950 truncate">Koperasi Jasa Berkah Saciba</p>
-                        <p class="text-xs text-zinc-500 truncate">
-                            {{ $user->nama_lengkap }} &middot; <span class="font-mono tabular-nums text-zinc-600">{{ $user->nomor_anggota }}</span>
+                        <p class="font-display text-sm font-semibold text-text-main truncate">Koperasi Jasa Berkah Saciba</p>
+                        <p class="text-xs text-text-muted truncate">
+                            {{ $user->nama_lengkap }} &middot; <span class="tabular-nums">{{ $user->nomor_anggota }}</span>
                         </p>
                     </div>
                 </a>
 
-                {{-- Desktop Segmented Navigation --}}
-                <nav class="hidden md:flex items-center gap-1 rounded-xl bg-zinc-100/90 border border-zinc-200/70 p-1" aria-label="Navigasi Portal Anggota">
+                {{-- Navigasi Desktop --}}
+                <nav class="hidden md:flex items-center gap-1 rounded-lg bg-slate-100 border border-surface-border p-1" aria-label="Navigasi Portal Anggota">
                     @foreach ($navItems as $item)
                         @php $isActive = request()->routeIs($item['active']); @endphp
                         <a
                             href="{{ route($item['route']) }}"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition {{ $isActive ? 'bg-zinc-900 text-white shadow-xs' : 'text-zinc-600 hover:text-zinc-950' }}"
+                            class="px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors duration-150 {{ $isActive ? 'bg-brand-primary text-white' : 'text-text-muted hover:text-text-main' }}"
                         >
-                            @if ($isActive)
-                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                            @endif
-                            <span>{{ $item['label'] }}</span>
+                            {{ $item['label'] }}
                         </a>
                     @endforeach
                 </nav>
 
-                {{-- Right Actions --}}
                 <div class="flex items-center gap-2 shrink-0">
                     @if ($user->isAdmin())
                         <a
                             href="{{ route('admin.dashboard') }}"
-                            class="inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition"
+                            class="inline-flex items-center gap-1.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150"
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m12 19-7-7 7-7" />
                                 <path d="M19 12H5" />
                             </svg>
@@ -115,9 +130,9 @@
                         @csrf
                         <button
                             type="submit"
-                            class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-600 hover:bg-rose-500/10 hover:text-rose-700 hover:border-rose-500/20 transition cursor-pointer"
+                            class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-text-main transition-colors duration-150 cursor-pointer"
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                                 <polyline points="16 17 21 12 16 7" />
                                 <line x1="21" x2="9" y1="12" y2="12" />
@@ -130,45 +145,45 @@
         </div>
     </header>
 
-    {{-- Main Content --}}
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 md:pb-12">
+    {{-- Konten Utama --}}
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-12">
         @yield('content')
     </main>
 
-    {{-- Mobile Floating Glass Bottom Navigation Bar --}}
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 backdrop-blur-lg bg-white/90 border-t border-zinc-200 shadow-[0_-8px_24px_-12px_rgba(9,9,11,0.12)]" aria-label="Navigasi Bawah Anggota">
+    {{-- Navigasi Bawah Mobile --}}
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-card border-t border-surface-border" aria-label="Navigasi Bawah Anggota">
         <div class="grid grid-cols-4 h-16 max-w-md mx-auto">
             @foreach ($navItems as $item)
                 @php $isActive = request()->routeIs($item['active']); @endphp
                 <a
                     href="{{ route($item['route']) }}"
-                    class="relative flex flex-col items-center justify-center gap-1 text-[11px] transition {{ $isActive ? 'text-zinc-950 font-semibold' : 'text-zinc-500 hover:text-zinc-800 font-medium' }}"
+                    class="relative flex flex-col items-center justify-center gap-1 text-[11px] transition-colors duration-150 {{ $isActive ? 'text-brand-secondary font-semibold' : 'text-text-muted hover:text-text-main font-medium' }}"
                 >
                     @if ($isActive)
-                        <span class="absolute top-0 h-0.5 w-8 rounded-full bg-emerald-500"></span>
+                        <span class="absolute top-0 h-0.5 w-10 bg-brand-secondary"></span>
                     @endif
 
                     @switch($item['icon'])
                         @case('home')
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 {{ $isActive ? 'text-emerald-600' : 'text-zinc-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
                                 <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                             </svg>
                             @break
                         @case('wallet')
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 {{ $isActive ? 'text-emerald-600' : 'text-zinc-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
                                 <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
                             </svg>
                             @break
                         @case('credit-card')
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 {{ $isActive ? 'text-emerald-600' : 'text-zinc-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <rect width="20" height="14" x="2" y="5" rx="2" />
                                 <line x1="2" x2="22" y1="10" y2="10" />
                             </svg>
                             @break
                         @case('clock')
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 {{ $isActive ? 'text-emerald-600' : 'text-zinc-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10" />
                                 <polyline points="12 6 12 12 16 14" />
                             </svg>

@@ -4,6 +4,48 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+  /* === Brand & Accent === */
+  --color-brand-primary: #1E293B;       /* Slate 800 — Sidebar, Navbar, Tombol Utama */
+  --color-brand-primary-hover: #0F172A;
+  --color-brand-secondary: #0D9488;     /* Teal 600 — CTA, Status Lunas/Aktif */
+  --color-brand-secondary-hover: #0F766E;
+  --color-brand-accent: #EAB308;        /* Yellow 500 — Highlight/Peringatan Ringan */
+
+  /* === Neutrals === */
+  --color-surface-bg: #F8FAFC;          /* Slate 50 — Latar halaman (tidak silau) */
+  --color-surface-card: #FFFFFF;        /* Latar card, tabel, modal */
+  --color-surface-border: #E2E8F0;      /* Slate 200 — Border tipis 1px */
+  --color-text-main: #0F172A;           /* Slate 900 — Teks utama */
+  --color-text-muted: #64748B;          /* Slate 500 — Subjudul, label, caption */
+
+  /* === Semantic Status === */
+  --color-status-success-text: #0F766E;
+  --color-status-success-bg: #F0FDFA;
+  --color-status-warning-text: #B45309;
+  --color-status-warning-bg: #FFFBEB;
+  --color-status-danger-text: #B91C1C;
+  --color-status-danger-bg: #FEF2F2;
+
+  /* === Typography === */
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* === Radius === */
+  --radius-card: 0.75rem;   /* 12px (rounded-xl) */
+  --radius-control: 0.5rem; /* 8px (rounded-lg) */
+  --radius-badge: 0.375rem; /* 6px (rounded-md) */
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface-bg);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
 }

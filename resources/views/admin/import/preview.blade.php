@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Preview Validasi Import')
-@section('header', 'Preview & Validasi Import (Dry-Run)')
+@section('header', 'Pratinjau & Validasi Import')
 
 @section('content')
     @php
@@ -24,17 +24,17 @@
         @keydown.escape.window="if (!isSubmitting) { confirmModalOpen = false; }"
         class="max-w-7xl mx-auto space-y-6"
     >
-        {{-- Top Banner Status Preview --}}
-        <section class="rounded-2xl bg-white border border-zinc-200/80 p-6 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        {{-- Ringkasan Status Pratinjau --}}
+        <section class="rounded-xl bg-surface-card border border-surface-border p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
-                    <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest {{ $canCommit ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20' : 'bg-rose-500/10 text-rose-700 border-rose-500/20' }}">
+                    <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $canCommit ? 'bg-status-success-bg text-status-success-text' : 'bg-status-danger-bg text-status-danger-text' }}">
                         {{ $canCommit ? 'Siap Diproses (0 Error)' : "Strict Mode: {$errorCount} Error Ditemukan" }}
                     </span>
-                    <span class="font-mono text-xs text-zinc-500">{{ $preview['nama_file_asli'] }} ({{ strtoupper($preview['format_file']) }})</span>
+                    <span class="text-xs text-text-muted">{{ $preview['nama_file_asli'] }} ({{ strtoupper($preview['format_file']) }})</span>
                 </div>
-                <h2 class="mt-2 text-xl font-bold tracking-tight text-zinc-950">Hasil Pratinjau Validasi — Belum Ada Data Ditulis ke Database</h2>
-                <p class="mt-0.5 text-sm text-zinc-500">
+                <h2 class="mt-2 text-2xl font-semibold tracking-tight text-text-main">Hasil Pratinjau Validasi — Belum Ada Data Disimpan</h2>
+                <p class="mt-0.5 text-sm text-text-muted">
                     Periksa seluruh baris dan ringkasan nominal di bawah sebelum mengonfirmasi proses import.
                 </p>
             </div>
@@ -42,7 +42,7 @@
             <div class="flex items-center gap-2.5 flex-wrap shrink-0">
                 <a
                     href="{{ route('admin.import.index') }}"
-                    class="rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition"
+                    class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150"
                 >
                     Batal &amp; Upload Ulang
                 </a>
@@ -50,7 +50,7 @@
                 @if (! $canCommit)
                     <a
                         href="{{ route('admin.import.errors', $token) }}"
-                        class="rounded-xl bg-rose-600 hover:bg-rose-500 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition"
+                        class="rounded-lg bg-status-danger-text hover:bg-red-800 px-4 py-2 text-sm font-medium text-white transition-colors duration-150"
                     >
                         Unduh Laporan Error (.CSV)
                     </a>
@@ -58,7 +58,7 @@
                     <button
                         type="button"
                         @click="confirmModalOpen = true"
-                        class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition cursor-pointer"
+                        class="rounded-lg bg-brand-secondary hover:bg-brand-secondary-hover px-4 py-2 text-sm font-medium text-white transition-colors duration-150 cursor-pointer"
                     >
                         Konfirmasi &amp; Proses Import
                     </button>
@@ -66,35 +66,35 @@
             </div>
         </section>
 
-        {{-- Bento Ringkasan Angka Preview --}}
+        {{-- Ringkasan Angka Pratinjau --}}
         <section class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-            <div class="rounded-2xl bg-white border border-zinc-200/80 p-4 shadow-xs">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Total Baris</p>
-                <p class="mt-1.5 font-mono tabular-nums text-2xl font-bold text-zinc-950">{{ $summary['total_baris'] ?? 0 }}</p>
+            <div class="rounded-xl bg-surface-card border border-surface-border p-4">
+                <p class="text-xs font-medium text-text-muted">Total Baris</p>
+                <p class="mt-1.5 tabular-nums text-2xl font-semibold text-text-main">{{ $summary['total_baris'] ?? 0 }}</p>
             </div>
-            <div class="rounded-2xl bg-white border border-zinc-200/80 p-4 shadow-xs">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600">Akan Dibuat</p>
-                <p class="mt-1.5 font-mono tabular-nums text-2xl font-bold text-emerald-700">{{ $summary['akan_dibuat'] ?? 0 }}</p>
+            <div class="rounded-xl bg-surface-card border border-surface-border p-4">
+                <p class="text-xs font-medium text-status-success-text">Akan Dibuat</p>
+                <p class="mt-1.5 tabular-nums text-2xl font-semibold text-status-success-text">{{ $summary['akan_dibuat'] ?? 0 }}</p>
             </div>
-            <div class="rounded-2xl bg-white border border-zinc-200/80 p-4 shadow-xs">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-600">Akan Diperbarui</p>
-                <p class="mt-1.5 font-mono tabular-nums text-2xl font-bold text-amber-700">{{ $summary['akan_diperbarui'] ?? 0 }}</p>
+            <div class="rounded-xl bg-surface-card border border-surface-border p-4">
+                <p class="text-xs font-medium text-status-warning-text">Akan Diperbarui</p>
+                <p class="mt-1.5 tabular-nums text-2xl font-semibold text-status-warning-text">{{ $summary['akan_diperbarui'] ?? 0 }}</p>
             </div>
-            <div class="rounded-2xl bg-white border border-zinc-200/80 p-4 shadow-xs">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Dilewati (Skip)</p>
-                <p class="mt-1.5 font-mono tabular-nums text-2xl font-bold text-zinc-700">{{ $summary['akan_dilewati'] ?? 0 }}</p>
+            <div class="rounded-xl bg-surface-card border border-surface-border p-4">
+                <p class="text-xs font-medium text-text-muted">Dilewati (Skip)</p>
+                <p class="mt-1.5 tabular-nums text-2xl font-semibold text-text-main">{{ $summary['akan_dilewati'] ?? 0 }}</p>
             </div>
-            <div class="rounded-2xl {{ $errorCount > 0 ? 'bg-rose-50 border-rose-200' : 'bg-white border-zinc-200/80' }} border p-4 shadow-xs">
-                <p class="text-[11px] font-semibold uppercase tracking-wider {{ $errorCount > 0 ? 'text-rose-700' : 'text-zinc-500' }}">Baris Error</p>
-                <p class="mt-1.5 font-mono tabular-nums text-2xl font-bold {{ $errorCount > 0 ? 'text-rose-700' : 'text-zinc-950' }}">{{ $errorCount }}</p>
+            <div class="rounded-xl {{ $errorCount > 0 ? 'bg-status-danger-bg border-red-200' : 'bg-surface-card border-surface-border' }} border p-4">
+                <p class="text-xs font-medium {{ $errorCount > 0 ? 'text-status-danger-text' : 'text-text-muted' }}">Baris Error</p>
+                <p class="mt-1.5 tabular-nums text-2xl font-semibold {{ $errorCount > 0 ? 'text-status-danger-text' : 'text-text-main' }}">{{ $errorCount }}</p>
             </div>
         </section>
 
-        {{-- Daftar Error Global / Validasi Strict Mode --}}
+        {{-- Daftar Error Validasi --}}
         @if (! empty($preview['errors']))
-            <section class="rounded-2xl bg-rose-500/10 border border-rose-500/20 p-5 space-y-2">
-                <h3 class="text-sm font-bold text-rose-800">Daftar Kesalahan Validasi (Wajib Diperbaiki)</h3>
-                <ul class="list-disc pl-5 space-y-1 text-xs text-rose-700 max-h-56 overflow-y-auto">
+            <section class="rounded-xl bg-status-danger-bg border border-red-200 p-5 space-y-2">
+                <h3 class="text-sm font-semibold text-status-danger-text">Daftar Kesalahan Validasi (Wajib Diperbaiki)</h3>
+                <ul class="list-disc pl-5 space-y-1 text-xs text-status-danger-text max-h-56 overflow-y-auto">
                     @foreach (array_slice($preview['errors'], 0, 50) as $err)
                         <li>
                             <strong>{{ $err['row'] > 0 ? "Baris {$err['row']}" : 'Validasi Saldo' }}:</strong>
@@ -105,28 +105,28 @@
             </section>
         @endif
 
-        {{-- Tabel Preview per Section / Sheet --}}
+        {{-- Tabel Preview per Bagian / Sheet --}}
         @foreach ($preview['sections'] as $sectionKey => $section)
-            <section class="rounded-2xl bg-white border border-zinc-200/80 shadow-xs overflow-hidden">
-                <div class="px-5 py-4 border-b border-zinc-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                    <h3 class="text-sm sm:text-base font-bold tracking-tight text-zinc-950">{{ $section['title'] }}</h3>
-                    <div class="flex items-center gap-3 text-xs font-mono tabular-nums text-zinc-600 flex-wrap">
+            <section class="rounded-xl bg-surface-card border border-surface-border overflow-hidden">
+                <div class="px-5 py-4 border-b border-surface-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <h3 class="text-base font-semibold text-text-main">{{ $section['title'] }}</h3>
+                    <div class="flex items-center gap-3 text-xs tabular-nums text-text-muted flex-wrap">
                         @if (isset($section['summary']['total_sw_awal_label']))
-                            <span>Total SW Awal: <strong class="text-emerald-700">{{ $section['summary']['total_sw_awal_label'] }}</strong></span>
+                            <span>Total SW Awal: <strong class="text-status-success-text">{{ $section['summary']['total_sw_awal_label'] }}</strong></span>
                         @endif
                         @if (isset($section['summary']['total_piutang_label']))
-                            <span>Total Piutang: <strong class="text-emerald-700">{{ $section['summary']['total_piutang_label'] }}</strong></span>
+                            <span>Total Piutang: <strong class="text-status-success-text">{{ $section['summary']['total_piutang_label'] }}</strong></span>
                         @endif
                         @if (isset($section['summary']['total_masuk_label']))
-                            <span>Masuk: <strong class="text-emerald-700">{{ $section['summary']['total_masuk_label'] }}</strong></span>
-                            <span>Keluar: <strong class="text-rose-700">{{ $section['summary']['total_keluar_label'] }}</strong></span>
-                            <span>Proyeksi Saldo: <strong class="text-zinc-950">{{ $section['summary']['saldo_akhir_label'] }}</strong></span>
+                            <span>Masuk: <strong class="text-status-success-text">{{ $section['summary']['total_masuk_label'] }}</strong></span>
+                            <span>Keluar: <strong class="text-status-danger-text">{{ $section['summary']['total_keluar_label'] }}</strong></span>
+                            <span>Proyeksi Saldo: <strong class="text-text-main">{{ $section['summary']['saldo_akhir_label'] }}</strong></span>
                         @endif
                         @if (isset($section['summary']['total_nominal_label']))
-                            <span>{{ $section['summary']['jumlah_struk'] ?? 0 }} struk &middot; Total: <strong class="text-emerald-700">{{ $section['summary']['total_nominal_label'] }}</strong></span>
+                            <span>{{ $section['summary']['jumlah_struk'] ?? 0 }} struk &middot; Total: <strong class="text-status-success-text">{{ $section['summary']['total_nominal_label'] }}</strong></span>
                         @endif
                         @if (isset($section['saldo_label']))
-                            <span>Saldo Kas Awal Tercatat: <strong class="text-emerald-700">{{ $section['saldo_label'] }}</strong></span>
+                            <span>Saldo Kas Awal Tercatat: <strong class="text-status-success-text">{{ $section['saldo_label'] }}</strong></span>
                         @endif
                     </div>
                 </div>
@@ -136,46 +136,46 @@
                         $displayHeaders = array_keys($section['rows'][0]['display'] ?? []);
                     @endphp
                     <div class="overflow-x-auto max-h-[28rem] overflow-y-auto">
-                        <table class="min-w-full divide-y divide-zinc-200/80 text-xs">
-                            <thead class="bg-zinc-50/90 sticky top-0 z-10 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                        <table class="min-w-full divide-y divide-surface-border text-xs">
+                            <thead class="bg-slate-50 sticky top-0 z-10 text-xs font-medium uppercase tracking-wider text-text-muted">
                                 <tr>
-                                    <th class="px-4 py-2.5 text-left">Baris</th>
-                                    <th class="px-4 py-2.5 text-center">Aksi</th>
+                                    <th class="px-4 py-2.5 text-left whitespace-nowrap">Baris</th>
+                                    <th class="px-4 py-2.5 text-center whitespace-nowrap">Aksi</th>
                                     @foreach ($displayHeaders as $dh)
-                                        <th class="px-4 py-2.5 text-left">{{ $dh }}</th>
+                                        <th class="px-3 py-2.5 text-left whitespace-nowrap">{{ $dh }}</th>
                                     @endforeach
-                                    <th class="px-4 py-2.5 text-left">Catatan Validasi</th>
+                                    <th class="px-3 py-2.5 text-left whitespace-nowrap">Catatan Validasi</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-zinc-100 bg-white">
+                            <tbody class="divide-y divide-surface-border bg-surface-card">
                                 @foreach (array_slice($section['rows'], 0, 200) as $row)
                                     @php
                                         $badge = match ($row['action']) {
-                                            'CREATE' => 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
-                                            'UPDATE' => 'bg-amber-500/10 text-amber-700 border-amber-500/20',
-                                            'SKIP' => 'bg-zinc-100 text-zinc-600 border-zinc-200',
-                                            default => 'bg-rose-500/10 text-rose-700 border-rose-500/20',
+                                            'CREATE' => 'bg-status-success-bg text-status-success-text',
+                                            'UPDATE' => 'bg-status-warning-bg text-status-warning-text',
+                                            'SKIP' => 'bg-slate-100 text-text-muted',
+                                            default => 'bg-status-danger-bg text-status-danger-text',
                                         };
                                     @endphp
-                                    <tr class="{{ $row['action'] === 'ERROR' ? 'bg-rose-50/40' : 'hover:bg-zinc-50/70' }}">
-                                        <td class="px-4 py-2.5 font-mono tabular-nums text-zinc-500">{{ $row['row'] }}</td>
+                                    <tr class="{{ $row['action'] === 'ERROR' ? 'bg-red-50/40' : 'hover:bg-slate-50/70 transition-colors' }}">
+                                        <td class="px-4 py-2.5 tabular-nums text-text-muted">{{ $row['row'] }}</td>
                                         <td class="px-4 py-2.5 text-center">
-                                            <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold {{ $badge }}">
+                                            <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $badge }}">
                                                 {{ $row['action'] }}
                                             </span>
                                         </td>
                                         @foreach ($displayHeaders as $dh)
-                                            <td class="px-4 py-2.5 text-zinc-800 whitespace-nowrap">{{ $row['display'][$dh] ?? '-' }}</td>
+                                            <td class="px-3 py-2.5 text-text-main max-w-[13rem] break-words tabular-nums">{{ $row['display'][$dh] ?? '-' }}</td>
                                         @endforeach
-                                        <td class="px-4 py-2.5 text-xs">
+                                        <td class="px-3 py-2.5 text-xs min-w-[12rem]">
                                             @foreach ($row['errors'] as $msg)
-                                                <p class="text-rose-700 font-medium">{{ $msg }}</p>
+                                                <p class="text-status-danger-text font-medium">{{ $msg }}</p>
                                             @endforeach
                                             @foreach ($row['warnings'] as $msg)
-                                                <p class="text-amber-700">{{ $msg }}</p>
+                                                <p class="text-status-warning-text">{{ $msg }}</p>
                                             @endforeach
                                             @if (empty($row['errors']) && empty($row['warnings']))
-                                                <span class="text-emerald-600">Valid</span>
+                                                <span class="text-status-success-text">Valid</span>
                                             @endif
                                         </td>
                                     </tr>
@@ -184,7 +184,7 @@
                         </table>
                     </div>
                     @if (count($section['rows']) > 200)
-                        <div class="px-5 py-2.5 bg-zinc-50 border-t border-zinc-100 text-xs text-zinc-500">
+                        <div class="px-5 py-2.5 bg-slate-50 border-t border-surface-border text-xs text-text-muted">
                             Menampilkan 200 baris pertama dari total {{ count($section['rows']) }} baris. Seluruh baris tetap akan diproses saat konfirmasi.
                         </div>
                     @endif
@@ -198,41 +198,41 @@
             <input type="hidden" name="token" value="{{ $token }}">
         </form>
 
-        {{-- Confirmation Guard Modal --}}
+        {{-- Modal Konfirmasi Proses Import --}}
         @if ($canCommit)
             <div
                 x-show="confirmModalOpen"
                 x-cloak
                 x-transition.opacity
                 @click.self="if (!isSubmitting) { confirmModalOpen = false; }"
-                class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/60 backdrop-blur-xs"
+                class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
                 role="dialog"
                 aria-modal="true"
             >
-                <div class="w-full max-w-md rounded-2xl bg-white border border-zinc-200 p-6 shadow-2xl space-y-5">
+                <div class="w-full max-w-md rounded-xl bg-surface-card border border-surface-border p-6 space-y-5">
                     <div>
-                        <h3 class="text-base font-bold tracking-tight text-zinc-950">Konfirmasi Proses Import Data</h3>
-                        <p class="mt-1 text-xs text-zinc-500">
-                            Seluruh baris akan disimpan secara atomik ke PostgreSQL dalam satu transaksi. Jika terjadi kendala sistem, seluruh perubahan dibatalkan otomatis.
+                        <h3 class="text-base font-semibold text-text-main">Konfirmasi Proses Import Data</h3>
+                        <p class="mt-1 text-xs text-text-muted">
+                            Seluruh baris akan disimpan dalam satu transaksi database. Jika terjadi kendala sistem, seluruh perubahan dibatalkan otomatis.
                         </p>
                     </div>
 
-                    <dl class="rounded-xl bg-zinc-50 border border-zinc-200/80 p-4 space-y-2 text-sm">
+                    <dl class="rounded-lg bg-slate-50 border border-surface-border p-4 space-y-2 text-sm">
                         <div class="flex justify-between gap-3">
-                            <dt class="text-xs text-zinc-500">File Sumber</dt>
-                            <dd class="font-mono text-xs font-semibold text-zinc-950 truncate max-w-[60%]">{{ $preview['nama_file_asli'] }}</dd>
+                            <dt class="text-xs text-text-muted">File Sumber</dt>
+                            <dd class="text-xs font-medium text-text-main truncate max-w-[60%]">{{ $preview['nama_file_asli'] }}</dd>
                         </div>
                         <div class="flex justify-between gap-3">
-                            <dt class="text-xs text-zinc-500">Akan Dibuat</dt>
-                            <dd class="font-mono tabular-nums font-bold text-emerald-600">{{ $summary['akan_dibuat'] ?? 0 }} baris</dd>
+                            <dt class="text-xs text-text-muted">Akan Dibuat</dt>
+                            <dd class="tabular-nums font-semibold text-status-success-text">{{ $summary['akan_dibuat'] ?? 0 }} baris</dd>
                         </div>
                         <div class="flex justify-between gap-3">
-                            <dt class="text-xs text-zinc-500">Akan Diperbarui</dt>
-                            <dd class="font-mono tabular-nums font-bold text-amber-600">{{ $summary['akan_diperbarui'] ?? 0 }} baris</dd>
+                            <dt class="text-xs text-text-muted">Akan Diperbarui</dt>
+                            <dd class="tabular-nums font-semibold text-status-warning-text">{{ $summary['akan_diperbarui'] ?? 0 }} baris</dd>
                         </div>
                         <div class="flex justify-between gap-3">
-                            <dt class="text-xs text-zinc-500">Dilewati (Idempoten)</dt>
-                            <dd class="font-mono tabular-nums font-semibold text-zinc-700">{{ $summary['akan_dilewati'] ?? 0 }} baris</dd>
+                            <dt class="text-xs text-text-muted">Dilewati (Idempoten)</dt>
+                            <dd class="tabular-nums font-medium text-text-main">{{ $summary['akan_dilewati'] ?? 0 }} baris</dd>
                         </div>
                     </dl>
 
@@ -241,7 +241,7 @@
                             type="button"
                             @click="confirmModalOpen = false"
                             :disabled="isSubmitting"
-                            class="rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 cursor-pointer disabled:opacity-50"
+                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer disabled:opacity-50"
                         >
                             Periksa Kembali
                         </button>
@@ -249,9 +249,9 @@
                             type="button"
                             @click="confirmCommit()"
                             :disabled="isSubmitting"
-                            class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-white cursor-pointer disabled:bg-emerald-400"
+                            class="inline-flex items-center gap-2 rounded-lg bg-brand-secondary hover:bg-brand-secondary-hover px-4 py-2 text-sm font-medium text-white cursor-pointer disabled:opacity-60"
                         >
-                            <svg x-show="isSubmitting" x-cloak class="h-3.5 w-3.5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <svg x-show="isSubmitting" x-cloak class="w-4 h-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z"></path>
                             </svg>

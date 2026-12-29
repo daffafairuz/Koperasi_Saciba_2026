@@ -5,19 +5,18 @@
 
 @section('content')
     <div class="max-w-7xl mx-auto space-y-6">
-        {{-- Header & Action --}}
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h2 class="text-xl font-bold tracking-tight text-zinc-950">Daftar Anggota Koperasi</h2>
-                <p class="text-sm text-zinc-500 mt-0.5">
-                    Kelola profil anggota, pendaftaran baru, reset kata sandi, dan proses soft-exit.
+                <h2 class="font-display text-2xl font-semibold text-text-main">Daftar Anggota Koperasi</h2>
+                <p class="text-sm text-text-muted mt-0.5">
+                    Kelola profil anggota, pendaftaran baru, reset kata sandi, dan perubahan status keanggotaan.
                 </p>
             </div>
             <a
                 href="{{ route('admin.anggota.create') }}"
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition self-start sm:self-auto"
+                class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-secondary hover:bg-brand-secondary-hover px-4 py-2 text-sm font-medium text-white transition-colors duration-150 self-start sm:self-auto"
             >
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                     <circle cx="9" cy="7" r="4" />
                     <line x1="19" x2="19" y1="8" y2="14" />
@@ -27,12 +26,12 @@
             </a>
         </div>
 
-        {{-- Filter & Search Bar --}}
-        <div class="rounded-2xl bg-white border border-zinc-200/80 p-4 shadow-xs">
+        {{-- Bar Pencarian & Filter --}}
+        <div class="bg-surface-card border border-surface-border rounded-xl p-4">
             <form method="GET" action="{{ route('admin.anggota.index') }}" class="flex flex-col md:flex-row md:items-center gap-3">
                 <div class="flex-1 relative">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 pl-3.5 flex items-center text-zinc-400">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <div class="pointer-events-none absolute inset-y-0 left-0 pl-3 flex items-center text-text-muted">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="11" cy="11" r="8" />
                             <path d="m21 21-4.3-4.3" />
                         </svg>
@@ -42,14 +41,14 @@
                         name="q"
                         value="{{ $keyword }}"
                         placeholder="Cari nama lengkap, nomor anggota, atau nomor HP..."
-                        class="w-full rounded-xl border border-zinc-200 pl-10 pr-4 py-2 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition"
+                        class="w-full rounded-lg border border-surface-border pl-9 pr-4 py-2 text-sm text-text-main placeholder:text-slate-400 focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20 transition-colors"
                     >
                 </div>
 
                 <div class="flex items-center gap-2 flex-wrap">
                     <select
                         name="status"
-                        class="rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-sm text-zinc-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition"
+                        class="rounded-lg border border-surface-border bg-surface-card px-3 py-2 text-sm text-text-main focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20 transition-colors"
                     >
                         <option value="SEMUA" @selected($statusFilter === 'SEMUA')>Semua Status ({{ $totalAnggota }})</option>
                         <option value="{{ \App\Models\User::STATUS_AKTIF }}" @selected($statusFilter === \App\Models\User::STATUS_AKTIF)>Aktif ({{ $jumlahAktif }})</option>
@@ -58,7 +57,7 @@
 
                     <button
                         type="submit"
-                        class="rounded-xl bg-zinc-900 hover:bg-zinc-800 px-4 py-2 text-sm font-semibold text-white transition cursor-pointer"
+                        class="rounded-lg bg-brand-primary hover:bg-brand-primary-hover px-4 py-2 text-sm font-medium text-white transition-colors duration-150 cursor-pointer"
                     >
                         Cari
                     </button>
@@ -66,7 +65,7 @@
                     @if ($keyword !== '' || $statusFilter !== 'SEMUA')
                         <a
                             href="{{ route('admin.anggota.index') }}"
-                            class="rounded-xl border border-zinc-200 px-3.5 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-50 transition"
+                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150"
                         >
                             Reset
                         </a>
@@ -76,15 +75,15 @@
         </div>
 
         {{-- Tabel Anggota --}}
-        <div class="rounded-2xl bg-white border border-zinc-200/80 shadow-xs overflow-hidden">
+        <div class="bg-surface-card border border-surface-border rounded-xl overflow-hidden">
             @if ($daftarAnggota->isEmpty())
-                <div class="p-10 text-center text-sm text-zinc-500">
+                <div class="p-10 text-center text-sm text-text-muted">
                     Tidak ada data anggota yang sesuai dengan filter pencarian.
                 </div>
             @else
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-zinc-200/80 text-sm">
-                        <thead class="bg-zinc-50/80 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                    <table class="min-w-full divide-y divide-surface-border text-sm">
+                        <thead class="bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted">
                             <tr>
                                 <th class="px-5 py-3 text-left">Anggota</th>
                                 <th class="px-5 py-3 text-left">Nomor HP</th>
@@ -94,49 +93,49 @@
                                 <th class="px-5 py-3 text-right">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-zinc-100 bg-white">
+                        <tbody class="divide-y divide-surface-border bg-surface-card">
                             @foreach ($daftarAnggota as $anggota)
-                                <tr class="hover:bg-zinc-50/70 transition">
+                                <tr class="hover:bg-slate-50/70 transition-colors">
                                     <td class="px-5 py-3.5 whitespace-nowrap">
-                                        <p class="font-semibold text-zinc-950">{{ $anggota->nama_lengkap }}</p>
-                                        <p class="text-xs text-zinc-500">
-                                            <span class="font-mono tabular-nums">{{ $anggota->nomor_anggota }}</span>
+                                        <p class="font-medium text-text-main">{{ $anggota->nama_lengkap }}</p>
+                                        <p class="text-xs text-text-muted">
+                                            <span class="tabular-nums">{{ $anggota->nomor_anggota }}</span>
                                             &middot; Gabung <span class="tabular-nums">{{ $anggota->tanggal_gabung->translatedFormat('d M Y') }}</span>
                                         </p>
                                     </td>
-                                    <td class="px-5 py-3.5 font-mono tabular-nums text-zinc-700 whitespace-nowrap">
+                                    <td class="px-5 py-3.5 tabular-nums text-text-muted whitespace-nowrap">
                                         {{ $anggota->no_hp }}
                                     </td>
                                     <td class="px-5 py-3.5 text-center whitespace-nowrap">
-                                        <span class="inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold {{ $anggota->isAdmin() ? 'bg-zinc-900 text-emerald-400 border-zinc-800' : 'bg-zinc-100 text-zinc-700 border-zinc-200/80' }}">
+                                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $anggota->isAdmin() ? 'bg-brand-primary text-white' : 'bg-slate-100 text-text-muted' }}">
                                             {{ $anggota->peran }}
                                         </span>
                                     </td>
                                     <td class="px-5 py-3.5 text-center whitespace-nowrap">
                                         @if ($anggota->isAktif())
-                                            <span class="inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                                            <span class="inline-flex items-center rounded-md bg-status-success-bg px-2 py-0.5 text-xs font-medium text-status-success-text">
                                                 AKTIF
                                             </span>
                                         @else
-                                            <span class="inline-flex items-center rounded-full bg-rose-500/10 border border-rose-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700">
+                                            <span class="inline-flex items-center rounded-md bg-status-danger-bg px-2 py-0.5 text-xs font-medium text-status-danger-text">
                                                 KELUAR
                                             </span>
                                         @endif
                                     </td>
-                                    <td class="px-5 py-3.5 text-right font-mono tabular-nums font-semibold text-zinc-950 whitespace-nowrap">
+                                    <td class="px-5 py-3.5 text-right tabular-nums font-medium text-text-main whitespace-nowrap">
                                         {{ format_rupiah($anggota->simpanan?->total_simpanan_akhir ?? 0) }}
                                     </td>
                                     <td class="px-5 py-3.5 text-right whitespace-nowrap">
                                         <div class="inline-flex items-center gap-2">
                                             <a
                                                 href="{{ route('admin.anggota.show', $anggota) }}"
-                                                class="rounded-lg border border-zinc-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition"
+                                                class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-text-main transition-colors duration-150"
                                             >
                                                 Detail
                                             </a>
                                             <a
                                                 href="{{ route('admin.anggota.edit', $anggota) }}"
-                                                class="rounded-lg border border-zinc-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition"
+                                                class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-text-muted hover:text-text-main transition-colors duration-150"
                                             >
                                                 Edit
                                             </a>
@@ -149,7 +148,7 @@
                 </div>
 
                 @if ($daftarAnggota->hasPages())
-                    <div class="px-5 py-4 border-t border-zinc-100">
+                    <div class="px-5 py-4 border-t border-surface-border">
                         {{ $daftarAnggota->links() }}
                     </div>
                 @endif
