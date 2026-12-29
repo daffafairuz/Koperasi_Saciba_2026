@@ -7,7 +7,7 @@ skinparam shadowing false
 skinparam class {
     BackgroundColor #F8FAFC
     BorderColor #334155
-    HeaderBackgroundColor #a3c6ffff
+    HeaderBackgroundColor #18181B
     HeaderFontColor #FFFFFF
     FontSize 12
 }
@@ -28,27 +28,27 @@ entity "pengaturan_koperasi" as pengaturan {
 entity "anggota" as anggota {
 - **id** : UUID <<PK>>
   --
-- nomor_anggota : VARCHAR <<UNIQUE>>
-- nama_lengkap : VARCHAR
-- no_hp : VARCHAR <<UNIQUE>>
+- nomor_anggota : VARCHAR(20) <<UNIQUE>>
+- nama_lengkap : VARCHAR(255)
+- no_hp : VARCHAR(20) <<UNIQUE>>
 - password : VARCHAR
-- peran : ENUM('ADMIN', 'ANGGOTA')
-- status : ENUM('AKTIF', 'KELUAR')
+- peran : VARCHAR(20) ('ADMIN', 'ANGGOTA')
+- status : VARCHAR(20) ('AKTIF', 'KELUAR')
 - wajib_simpanan : BOOLEAN
 - tanggal_gabung : DATE
-    tanggal_keluar : DATE
+  tanggal_keluar : DATE
 }
 
 entity "riwayat_status_anggota" as riwayat_status {
 - **id** : UUID <<PK>>
   --
 - anggota_id : UUID <<FK>>
-- status_sebelumnya : ENUM('AKTIF', 'KELUAR')
-- status_baru : ENUM('AKTIF', 'KELUAR')
+- status_sebelumnya : VARCHAR(20) ('AKTIF', 'KELUAR')
+- status_baru : VARCHAR(20) ('AKTIF', 'KELUAR')
 - alasan : TEXT
 - tanggal_pengajuan : TIMESTAMP
-    disetujui_oleh : UUID <<FK>>
-    tanggal_disetujui : TIMESTAMP
+  disetujui_oleh : UUID <<FK>>
+  tanggal_disetujui : TIMESTAMP
 }
 
 ' ==========================================
@@ -59,12 +59,11 @@ entity "simpanan_anggota" as simpanan {
   --
 - anggota_id : UUID <<FK, UNIQUE>>
 - nominal_simpanan_pokok : DECIMAL(15,2)
-- status_simpanan_pokok : ENUM('BELUM_BAYAR', 'LUNAS')
-    tanggal_lunas_pokok : TIMESTAMP
+- status_simpanan_pokok : VARCHAR(20) ('BELUM_BAYAR', 'LUNAS')
+  tanggal_lunas_pokok : TIMESTAMP
 - saldo_sw_awal : DECIMAL(15,2)
 - total_simpanan_wajib : DECIMAL(15,2)
-- total_simpanan_akhir : DECIMAL(15,2) <<GENERATED>>
-    periode_sw_terakhir : VARCHAR(6)
+  periode_sw_terakhir : VARCHAR(6)
 }
 
 entity "tagihan_simpanan_wajib" as tagihan_sw {
@@ -74,8 +73,8 @@ entity "tagihan_simpanan_wajib" as tagihan_sw {
 - periode : VARCHAR(6) <<UNIQUE_PAIR>>
 - nominal_tagihan : DECIMAL(15,2)
 - nominal_terbayar : DECIMAL(15,2)
-- status : ENUM('BELUM_BAYAR', 'SEBAGIAN', 'LUNAS')
-    tanggal_lunas : TIMESTAMP
+- status : VARCHAR(20) ('BELUM_BAYAR', 'SEBAGIAN', 'LUNAS')
+  tanggal_lunas : TIMESTAMP
 }
 
 ' ==========================================
@@ -84,18 +83,21 @@ entity "tagihan_simpanan_wajib" as tagihan_sw {
 entity "pinjaman" as pinjaman {
 - **id** : UUID <<PK>>
   --
-- nomor_pinjaman : VARCHAR <<UNIQUE>>
+- nomor_pinjaman : VARCHAR(30) <<UNIQUE>>
 - anggota_id : UUID <<FK>>
-- jenis_pinjaman : ENUM('UANG', 'BARANG')
-    nama_barang : VARCHAR
+- jenis_pinjaman : VARCHAR(20) ('UANG', 'BARANG')
+  nama_barang : VARCHAR
 - pokok_pinjaman : DECIMAL(15,2)
 - persen_margin : DECIMAL(5,2)
 - total_tagihan : DECIMAL(15,2)
 - sisa_tagihan : DECIMAL(15,2)
 - tenor_bulan : INT
 - cicilan_per_bulan : DECIMAL(15,2)
-- status : ENUM('BERJALAN', 'LUNAS')
+- status : VARCHAR(20) ('BERJALAN', 'LUNAS')
 - tanggal_cair : DATE
+- is_migrasi : BOOLEAN
+  keterangan : TEXT
+  dicairkan_oleh : UUID <<FK>>
 }
 
 entity "cicilan_pinjaman" as cicilan {
@@ -106,8 +108,8 @@ entity "cicilan_pinjaman" as cicilan {
 - jatuh_tempo : DATE
 - nominal_tagihan : DECIMAL(15,2)
 - nominal_terbayar : DECIMAL(15,2)
-- status : ENUM('BELUM_BAYAR', 'SEBAGIAN', 'LUNAS')
-    tanggal_bayar : TIMESTAMP
+- status : VARCHAR(20) ('BELUM_BAYAR', 'SEBAGIAN', 'LUNAS')
+  tanggal_bayar : TIMESTAMP
 }
 
 ' ==========================================
@@ -116,34 +118,57 @@ entity "cicilan_pinjaman" as cicilan {
 entity "pembayaran_anggota" as pembayaran {
 - **id** : UUID <<PK>>
   --
-- nomor_transaksi : VARCHAR <<UNIQUE>>
+- nomor_transaksi : VARCHAR(30) <<UNIQUE>>
 - anggota_id : UUID <<FK>>
 - tanggal_bayar : TIMESTAMP
 - total_bayar : DECIMAL(15,2)
-- metode_bayar : ENUM('TUNAI', 'TRANSFER')
-    catatan : TEXT
-- dicatat_oleh : UUID <<FK>>
+- metode_bayar : VARCHAR(20) ('TUNAI', 'TRANSFER')
+  catatan : TEXT
+- diinput_oleh : UUID <<FK>>
 }
 
-entity "detail_pembayaran_anggota" as detail_bayar {
+entity "detail_pembayaran" as detail_bayar {
 - **id** : UUID <<PK>>
   --
 - pembayaran_id : UUID <<FK>>
-- jenis_alokasi : ENUM('SIMPANAN_POKOK', 'SIMPANAN_WAJIB', 'CICILAN_PINJAMAN')
-- referensi_id : UUID
-- nominal_dialokasikan : DECIMAL(15,2)
+- jenis_pembayaran : VARCHAR(30) ('SIMPANAN_POKOK', 'SIMPANAN_WAJIB', 'CICILAN_PINJAMAN')
+  simpanan_anggota_id : UUID <<FK>>
+  tagihan_sw_id : UUID <<FK>>
+  cicilan_pinjaman_id : UUID <<FK>>
+- nominal_bayar : DECIMAL(15,2)
 }
 
 entity "transaksi_kas_usaha" as kas_usaha {
 - **id** : UUID <<PK>>
   --
-- nomor_transaksi : VARCHAR <<UNIQUE>>
+- nomor_transaksi : VARCHAR(30) <<UNIQUE>>
 - tanggal_transaksi : DATE
-- arus_kas : ENUM('MASUK', 'KELUAR')
-- kategori : VARCHAR
+- jenis_arus : VARCHAR(20) ('MASUK', 'KELUAR')
+- kategori : VARCHAR(100)
 - keterangan : TEXT
 - nominal : DECIMAL(15,2)
-- dicatat_oleh : UUID <<FK>>
+- diinput_oleh : UUID <<FK>>
+}
+
+' ==========================================
+' MODUL 5: AUDIT IMPORT DATA EXCEL / CSV
+' ==========================================
+entity "import_logs" as import_logs {
+- **id** : UUID <<PK>>
+  --
+- jenis_import : VARCHAR(40)
+- nama_file_asli : VARCHAR(255)
+- format_file : VARCHAR(10)
+- ukuran_bytes : BIGINT
+- mode_import : VARCHAR(30)
+- total_baris : INT
+- baris_dibuat : INT
+- baris_diperbarui : INT
+- baris_dilewati : INT
+- baris_error : INT
+- status : VARCHAR(20) ('SELESAI', 'SEBAGIAN', 'GAGAL')
+  ringkasan_json : JSON
+- diimpor_oleh : UUID <<FK>>
 }
 
 ' ==========================================
@@ -157,6 +182,7 @@ anggota ||--|| simpanan : "memiliki 1 dompet"
 anggota ||--o{ tagihan_sw : "ditagih per bulan"
 
 anggota ||--o{ pinjaman : "mengajukan"
+anggota ||--o{ pinjaman : "mencairkan"
 pinjaman ||--|{ cicilan : "dipecah menjadi jadwal"
 
 anggota ||--o{ pembayaran : "melakukan setoran"
@@ -168,5 +194,6 @@ detail_bayar }o--|| tagihan_sw : "melunasi SW (opsional)"
 detail_bayar }o--|| cicilan : "melunasi cicilan (opsional)"
 
 anggota ||--o{ kas_usaha : "mencatat kas"
+anggota ||--o{ import_logs : "menjalankan import"
 
 @enduml

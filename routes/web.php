@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AnggotaController;
+use App\Http\Controllers\Admin\ImportController;
 use App\Http\Controllers\Admin\KasUsahaController;
+use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\PembayaranController;
 use App\Http\Controllers\Admin\PengaturanKoperasiController;
 use App\Http\Controllers\Admin\PinjamanController;
@@ -67,6 +69,24 @@ Route::middleware(['auth', 'active'])->group(function (): void {
                 ->name('pembayaran.store');
             Route::get('/pembayaran/{pembayaran}', [PembayaranController::class, 'show'])
                 ->name('pembayaran.show');
+
+            Route::get('/import', [ImportController::class, 'index'])
+                ->name('import.index');
+            Route::get('/import/template/{jenis}/{format}', [ImportController::class, 'downloadTemplate'])
+                ->name('import.template');
+            Route::post('/import/preview', [ImportController::class, 'preview'])
+                ->name('import.preview');
+            Route::post('/import/commit', [ImportController::class, 'commit'])
+                ->name('import.commit');
+            Route::get('/import/errors/{token}', [ImportController::class, 'downloadErrors'])
+                ->name('import.errors');
+            Route::get('/import/logs/{importLog}', [ImportController::class, 'showLog'])
+                ->name('import.logs.show');
+
+            Route::get('/laporan', [LaporanController::class, 'index'])
+                ->name('laporan.index');
+            Route::get('/laporan/export/{jenis}', [LaporanController::class, 'export'])
+                ->name('laporan.export');
         });
 
     // Grup rute portal read-only ANGGOTA (ADMIN juga diizinkan melihat data pribadinya)
