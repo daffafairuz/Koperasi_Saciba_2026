@@ -9,73 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @else
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script>
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        colors: {
-                            'brand-primary': '#166534',
-                            'brand-primary-hover': '#14532D',
-                            'brand-secondary': '#15803D',
-                            'brand-secondary-hover': '#166534',
-                            'brand-accent': '#CA8A04',
-                            'surface-bg': '#FAF9F6',
-                            'surface-card': '#FFFFFF',
-                            'surface-border': '#E7E5E4',
-                            'text-main': '#1C1917',
-                            'text-muted': '#78716C',
-                            'status-success-text': '#166534',
-                            'status-success-bg': '#F0FDF4',
-                            'status-warning-text': '#B45309',
-                            'status-warning-bg': '#FFFBEB',
-                            'status-danger-text': '#B91C1C',
-                            'status-danger-bg': '#FEF2F2',
-                        },
-                        fontFamily: {
-                            display: ['"Outfit"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-                            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-                        },
-                    },
-                },
-            };
-        </script>
-    @endif
-
-    <style>
-        body {
-            background-color: #FFFFFF;
-            color: #1C1917;
-            font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
-        h1, h2, h3, h4 {
-            font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-            letter-spacing: -0.025em;
-        }
-        * {
-            scrollbar-width: thin;
-            scrollbar-color: #D6D3D1 transparent;
-        }
-        *::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        *::-webkit-scrollbar-track,
-        *::-webkit-scrollbar-corner {
-            background: transparent;
-        }
-        *::-webkit-scrollbar-thumb {
-            background-color: #E7E5E4;
-            border-radius: 9999px;
-        }
-        *::-webkit-scrollbar-thumb:hover {
-            background-color: #D6D3D1;
-        }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-white text-text-main antialiased">
     <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">

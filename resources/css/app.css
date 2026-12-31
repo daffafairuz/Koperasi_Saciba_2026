@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 
+@source '../views/**/*.blade.php';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
@@ -51,6 +52,10 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
+  }
+
+  [x-cloak] {
+    display: none !important;
   }
 
   /* === Scrollbar tipis & menyatu dengan latar (Firefox + Chromium modern) === */
