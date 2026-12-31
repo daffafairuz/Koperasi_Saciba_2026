@@ -26,6 +26,8 @@ class PembayaranTest extends TestCase
 
     public function test_endpoint_json_kewajiban_anggota_mengembalikan_sp_tunggakan_advance_dan_cicilan(): void
     {
+        $this->travelTo('2026-11-15');
+
         $admin = User::query()->where('nomor_anggota', 'K.10.001')->firstOrFail();
         $hendra = User::query()->where('nomor_anggota', 'K.10.104')->firstOrFail();
 
