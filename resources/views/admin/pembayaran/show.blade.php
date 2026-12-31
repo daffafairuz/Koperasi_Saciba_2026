@@ -9,7 +9,7 @@
         <div class="print:hidden flex flex-wrap items-center justify-between gap-3">
             <a
                 href="{{ route('admin.pembayaran.index') }}"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m12 19-7-7 7-7" />
@@ -21,7 +21,7 @@
             <div class="flex items-center gap-2.5">
                 <a
                     href="{{ route('admin.pembayaran.create') }}"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-status-success-bg border border-brand-secondary/30 px-3.5 py-2 text-sm font-medium text-status-success-text hover:bg-teal-100/60 transition-colors duration-150"
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-status-success-bg border border-brand-secondary/30 px-3.5 py-2 text-sm font-medium text-status-success-text hover:bg-green-100/70 transition-colors duration-150"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M5 12h14" />
@@ -45,11 +45,11 @@
         </div>
 
         {{-- Kartu Struk Resmi --}}
-        <article class="rounded-xl bg-surface-card border border-surface-border p-6 sm:p-8 print:border-slate-300 space-y-6">
+        <article class="rounded-xl bg-surface-card border border-surface-border p-6 sm:p-8 print:border-stone-300 space-y-6">
             {{-- Kop Koperasi --}}
-            <header class="border-b border-dashed border-slate-300 pb-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+            <header class="border-b border-dashed border-stone-300 pb-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-brand-primary text-white flex items-center justify-center shrink-0 print:border print:border-slate-800 print:text-slate-900 print:bg-white">
+                    <div class="w-10 h-10 rounded-lg bg-brand-primary text-white flex items-center justify-center shrink-0 print:border print:border-stone-800 print:text-stone-900 print:bg-white">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 21h18" />
                             <path d="M3 10h18" />
@@ -88,7 +88,7 @@
                     <p class="text-xs font-medium text-text-muted">Metode &amp; Petugas</p>
                     <p class="font-medium text-text-main">
                         Metode:
-                        <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-text-main">
+                        <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-text-main">
                             {{ $pembayaran->metode_bayar }}
                         </span>
                     </p>
@@ -99,9 +99,9 @@
             </section>
 
             {{-- Tabel Rincian Alokasi --}}
-            <section class="overflow-x-auto rounded-xl border border-surface-border print:border-slate-300">
+            <section class="overflow-x-auto rounded-xl border border-surface-border print:border-stone-300">
                 <table class="min-w-full divide-y divide-surface-border text-sm">
-                    <thead class="bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted">
+                    <thead class="bg-stone-50 text-xs font-medium uppercase tracking-wider text-text-muted">
                         <tr>
                             <th class="px-4 py-3 text-left">Jenis Pos</th>
                             <th class="px-4 py-3 text-left">Rincian Alokasi</th>
@@ -136,7 +136,7 @@
                             </tr>
                         @endforeach
                     </tbody>
-                    <tfoot class="border-t border-surface-border bg-slate-50">
+                    <tfoot class="border-t border-surface-border bg-stone-50">
                         <tr>
                             <td colspan="2" class="px-4 py-3.5 text-sm font-semibold text-text-main">
                                 Total Pembayaran Diterima
@@ -150,12 +150,12 @@
             </section>
 
             @if ($pembayaran->catatan)
-                <div class="rounded-lg bg-slate-50 border border-surface-border p-3.5 text-xs text-text-muted">
+                <div class="rounded-lg bg-stone-50 border border-surface-border p-3.5 text-xs text-text-muted">
                     <span class="font-medium text-text-main">Catatan:</span> {{ $pembayaran->catatan }}
                 </div>
             @endif
 
-            <footer class="pt-4 border-t border-dashed border-slate-300 flex items-center justify-between text-xs text-text-muted">
+            <footer class="pt-4 border-t border-dashed border-stone-300 flex items-center justify-between text-xs text-text-muted">
                 <span>Simpan struk ini sebagai bukti pembayaran yang sah.</span>
                 <span class="font-medium text-text-main">Koperasi Jasa Berkah Saciba</span>
             </footer>

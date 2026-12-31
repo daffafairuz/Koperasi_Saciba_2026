@@ -24,7 +24,7 @@
             </div>
             <a
                 href="{{ route('admin.pembayaran.index') }}"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150 shrink-0"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150 shrink-0"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m12 19-7-7 7-7" />
@@ -138,10 +138,10 @@
                         <label
                             for="sp-check"
                             class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border p-4 cursor-pointer transition-colors"
-                            :class="simpananPokok.checked ? 'border-brand-secondary bg-status-success-bg' : 'border-surface-border hover:bg-slate-50'"
+                            :class="simpananPokok.checked ? 'border-brand-secondary bg-status-success-bg' : 'border-surface-border hover:bg-stone-50'"
                         >
                             <div class="flex items-center gap-3.5">
-                                <input id="sp-check" type="checkbox" x-model="simpananPokok.checked" class="h-4 w-4 rounded border-slate-300 text-brand-secondary focus:ring-brand-secondary">
+                                <input id="sp-check" type="checkbox" x-model="simpananPokok.checked" class="h-4 w-4 rounded border-stone-300 text-brand-secondary focus:ring-brand-secondary">
                                 <div>
                                     <p class="text-sm font-medium text-text-main">Pelunasan Simpanan Pokok</p>
                                     <p class="text-xs text-text-muted">Dibayar penuh satu kali sesuai tarif pendaftaran.</p>
@@ -176,7 +176,7 @@
                         </button>
                     </div>
 
-                    <div x-show="tagihanSwList.length === 0 && advanceSwList.length === 0" class="rounded-lg bg-slate-50 border border-surface-border p-4 text-xs text-text-muted text-center">
+                    <div x-show="tagihanSwList.length === 0 && advanceSwList.length === 0" class="rounded-lg bg-stone-50 border border-surface-border p-4 text-xs text-text-muted text-center">
                         Tidak ada tunggakan Simpanan Wajib. Gunakan tombol "Tambah Bulan SW di Muka" untuk pembayaran di muka.
                     </div>
 
@@ -185,10 +185,10 @@
                         <template x-for="sw in tagihanSwList" :key="sw.id">
                             <div
                                 class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border p-4 transition-colors"
-                                :class="sw.checked ? 'border-brand-secondary bg-status-success-bg' : 'border-surface-border hover:bg-slate-50'"
+                                :class="sw.checked ? 'border-brand-secondary bg-status-success-bg' : 'border-surface-border hover:bg-stone-50'"
                             >
                                 <label class="flex items-center gap-3.5 cursor-pointer flex-1" :for="'sw-check-' + sw.id">
-                                    <input :id="'sw-check-' + sw.id" type="checkbox" x-model="sw.checked" class="h-4 w-4 rounded border-slate-300 text-brand-secondary focus:ring-brand-secondary">
+                                    <input :id="'sw-check-' + sw.id" type="checkbox" x-model="sw.checked" class="h-4 w-4 rounded border-stone-300 text-brand-secondary focus:ring-brand-secondary">
                                     <div>
                                         <div class="flex items-center gap-2 flex-wrap">
                                             <span class="text-sm font-medium text-text-main" x-text="'SW ' + sw.label_periode"></span>
@@ -214,7 +214,7 @@
                                         :max="sw.sisa_tagihan"
                                         x-model.number="sw.nominal_bayar"
                                         :disabled="!sw.checked"
-                                        class="w-full rounded-lg border border-surface-border bg-surface-card px-3 py-1.5 tabular-nums text-sm text-right font-semibold text-text-main disabled:bg-slate-100 disabled:text-text-muted focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20"
+                                        class="w-full rounded-lg border border-surface-border bg-surface-card px-3 py-1.5 tabular-nums text-sm text-right font-semibold text-text-main disabled:bg-stone-100 disabled:text-text-muted focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20"
                                     >
                                 </div>
                             </div>
@@ -224,7 +224,7 @@
                         <template x-for="(adv, idx) in advanceSwList" :key="adv.periode">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-brand-secondary/50 bg-status-success-bg p-4">
                                 <label class="flex items-center gap-3.5 cursor-pointer flex-1" :for="'adv-check-' + adv.periode">
-                                    <input :id="'adv-check-' + adv.periode" type="checkbox" x-model="adv.checked" class="h-4 w-4 rounded border-slate-300 text-brand-secondary focus:ring-brand-secondary">
+                                    <input :id="'adv-check-' + adv.periode" type="checkbox" x-model="adv.checked" class="h-4 w-4 rounded border-stone-300 text-brand-secondary focus:ring-brand-secondary">
                                     <div>
                                         <div class="flex items-center gap-2 flex-wrap">
                                             <span class="text-sm font-medium text-text-main" x-text="'SW ' + adv.label_periode"></span>
@@ -245,7 +245,7 @@
                                             :max="adv.nominal_tagihan"
                                             x-model.number="adv.nominal_bayar"
                                             :disabled="!adv.checked"
-                                            class="w-full rounded-lg border border-surface-border bg-surface-card px-3 py-1.5 tabular-nums text-sm text-right font-semibold text-text-main disabled:bg-slate-100 focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20"
+                                            class="w-full rounded-lg border border-surface-border bg-surface-card px-3 py-1.5 tabular-nums text-sm text-right font-semibold text-text-main disabled:bg-stone-100 focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20"
                                         >
                                     </div>
                                     <button
@@ -273,7 +273,7 @@
                         <p class="text-xs text-text-muted mt-0.5">Nominal dapat diubah lebih kecil dari sisa tagihan untuk pembayaran sebagian (SEBAGIAN).</p>
                     </div>
 
-                    <div x-show="cicilanList.length === 0" class="rounded-lg bg-slate-50 border border-surface-border p-4 text-xs text-text-muted text-center">
+                    <div x-show="cicilanList.length === 0" class="rounded-lg bg-stone-50 border border-surface-border p-4 text-xs text-text-muted text-center">
                         Anggota ini tidak memiliki tagihan cicilan pinjaman yang belum lunas.
                     </div>
 
@@ -281,15 +281,15 @@
                         <template x-for="cicilan in cicilanList" :key="cicilan.id">
                             <div
                                 class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border p-4 transition-colors"
-                                :class="cicilan.checked ? 'border-brand-secondary bg-status-success-bg' : 'border-surface-border hover:bg-slate-50'"
+                                :class="cicilan.checked ? 'border-brand-secondary bg-status-success-bg' : 'border-surface-border hover:bg-stone-50'"
                             >
                                 <label class="flex items-start gap-3.5 cursor-pointer flex-1" :for="'cicilan-check-' + cicilan.id">
-                                    <input :id="'cicilan-check-' + cicilan.id" type="checkbox" x-model="cicilan.checked" class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-secondary focus:ring-brand-secondary">
+                                    <input :id="'cicilan-check-' + cicilan.id" type="checkbox" x-model="cicilan.checked" class="mt-1 h-4 w-4 rounded border-stone-300 text-brand-secondary focus:ring-brand-secondary">
                                     <div>
                                         <div class="flex items-center gap-2 flex-wrap">
                                             <span
                                                 class="rounded-md px-2 py-0.5 text-xs font-medium"
-                                                :class="cicilan.jenis_pinjaman === 'BARANG' ? 'bg-slate-100 text-text-main' : 'bg-status-success-bg text-status-success-text'"
+                                                :class="cicilan.jenis_pinjaman === 'BARANG' ? 'bg-stone-100 text-text-main' : 'bg-status-success-bg text-status-success-text'"
                                                 x-text="cicilan.jenis_pinjaman"
                                             ></span>
                                             <span
@@ -320,7 +320,7 @@
                                         :max="cicilan.sisa_tagihan"
                                         x-model.number="cicilan.nominal_bayar"
                                         :disabled="!cicilan.checked"
-                                        class="w-full rounded-lg border border-surface-border bg-surface-card px-3 py-1.5 tabular-nums text-sm text-right font-semibold text-text-main disabled:bg-slate-100 disabled:text-text-muted focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20"
+                                        class="w-full rounded-lg border border-surface-border bg-surface-card px-3 py-1.5 tabular-nums text-sm text-right font-semibold text-text-main disabled:bg-stone-100 disabled:text-text-muted focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20"
                                     >
                                 </div>
                             </div>
@@ -344,7 +344,7 @@
             {{-- Sticky Bottom Bar: Total Uang Diterima --}}
             <div class="sticky bottom-4 z-20 rounded-xl bg-brand-primary text-white border border-brand-primary p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <p class="text-xs text-slate-300">
+                    <p class="text-xs text-green-100">
                         Total Uang Diterima (<span class="tabular-nums font-medium text-white" x-text="itemTerpilih.length"></span> item tercentang)
                     </p>
                     <p class="tabular-nums text-2xl sm:text-3xl font-semibold text-white mt-0.5" x-text="formatRp(totalDiterima)"></p>
@@ -354,7 +354,7 @@
                     type="button"
                     @click="openConfirmModal()"
                     :disabled="!anggotaId || itemTerpilih.length === 0 || totalDiterima <= 0 || isSubmitting"
-                    :class="!anggotaId || itemTerpilih.length === 0 || totalDiterima <= 0 || isSubmitting ? 'bg-slate-600 text-slate-300 cursor-not-allowed' : 'bg-brand-secondary hover:bg-brand-secondary-hover text-white cursor-pointer'"
+                    :class="!anggotaId || itemTerpilih.length === 0 || totalDiterima <= 0 || isSubmitting ? 'bg-white/15 text-green-100 cursor-not-allowed' : 'bg-brand-secondary hover:bg-brand-secondary-hover text-white cursor-pointer'"
                     class="rounded-lg px-5 py-2.5 text-sm font-medium transition-colors duration-150 shrink-0"
                 >
                     Simpan Pembayaran &amp; Terbitkan Struk
@@ -368,7 +368,7 @@
             x-cloak
             x-transition.opacity
             @click.self="if (!isSubmitting) { confirmModalOpen = false; }"
-            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40"
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-konfirmasi-pembayaran-title"
@@ -397,7 +397,7 @@
                         @click="if (!isSubmitting) { confirmModalOpen = false; }"
                         :disabled="isSubmitting"
                         aria-label="Tutup modal konfirmasi"
-                        class="rounded-lg p-1 text-text-muted hover:bg-slate-100 hover:text-text-main cursor-pointer disabled:opacity-40"
+                        class="rounded-lg p-1 text-text-muted hover:bg-stone-100 hover:text-text-main cursor-pointer disabled:opacity-40"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 6 6 18" />
@@ -406,7 +406,7 @@
                     </button>
                 </div>
 
-                <dl class="rounded-lg bg-slate-50 border border-surface-border p-4 space-y-2.5 text-sm">
+                <dl class="rounded-lg bg-stone-50 border border-surface-border p-4 space-y-2.5 text-sm">
                     <div class="flex items-start justify-between gap-3">
                         <dt class="text-xs text-text-muted shrink-0">Anggota Pembayar</dt>
                         <dd class="text-right font-medium text-text-main" x-text="selectedAnggotaNama"></dd>
@@ -415,7 +415,7 @@
                         <dt class="text-xs text-text-muted">Tanggal &amp; Metode</dt>
                         <dd class="text-right font-medium text-text-main">
                             <span class="tabular-nums" x-text="formatTanggalIndo(tanggalBayar)"></span>
-                            <span class="ml-1.5 inline-flex items-center rounded-md bg-slate-200 px-2 py-0.5 text-xs font-medium text-text-main" x-text="metodeBayar"></span>
+                            <span class="ml-1.5 inline-flex items-center rounded-md bg-stone-200 px-2 py-0.5 text-xs font-medium text-text-main" x-text="metodeBayar"></span>
                         </dd>
                     </div>
                     <div class="flex items-center justify-between gap-3">
@@ -433,7 +433,7 @@
                         type="button"
                         @click="confirmModalOpen = false"
                         :disabled="isSubmitting"
-                        class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                        class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         Batal / Cek Lagi
                     </button>

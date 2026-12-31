@@ -18,18 +18,18 @@
                 theme: {
                     extend: {
                         colors: {
-                            'brand-primary': '#1E293B',
-                            'brand-primary-hover': '#0F172A',
-                            'brand-secondary': '#0D9488',
-                            'brand-secondary-hover': '#0F766E',
-                            'brand-accent': '#EAB308',
-                            'surface-bg': '#F8FAFC',
+                            'brand-primary': '#166534',
+                            'brand-primary-hover': '#14532D',
+                            'brand-secondary': '#15803D',
+                            'brand-secondary-hover': '#166534',
+                            'brand-accent': '#CA8A04',
+                            'surface-bg': '#FAF9F6',
                             'surface-card': '#FFFFFF',
-                            'surface-border': '#E2E8F0',
-                            'text-main': '#0F172A',
-                            'text-muted': '#64748B',
-                            'status-success-text': '#0F766E',
-                            'status-success-bg': '#F0FDFA',
+                            'surface-border': '#E7E5E4',
+                            'text-main': '#1C1917',
+                            'text-muted': '#78716C',
+                            'status-success-text': '#166534',
+                            'status-success-bg': '#F0FDF4',
                             'status-warning-text': '#B45309',
                             'status-warning-bg': '#FFFBEB',
                             'status-danger-text': '#B91C1C',
@@ -48,14 +48,33 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
         body {
-            background-color: #F8FAFC;
-            color: #0F172A;
+            background-color: #FAF9F6;
+            color: #1C1917;
             font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
             -webkit-font-smoothing: antialiased;
         }
         h1, h2, h3, h4 {
             font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
             letter-spacing: -0.025em;
+        }
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #D6D3D1 transparent;
+        }
+        *::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        *::-webkit-scrollbar-track,
+        *::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+        *::-webkit-scrollbar-thumb {
+            background-color: #E7E5E4;
+            border-radius: 9999px;
+        }
+        *::-webkit-scrollbar-thumb:hover {
+            background-color: #D6D3D1;
         }
         [x-cloak] {
             display: none !important;
@@ -99,7 +118,7 @@
                 </a>
 
                 {{-- Navigasi Desktop --}}
-                <nav class="hidden md:flex items-center gap-1 rounded-lg bg-slate-100 border border-surface-border p-1" aria-label="Navigasi Portal Anggota">
+                <nav class="hidden md:flex items-center gap-1 rounded-lg bg-stone-100 border border-surface-border p-1" aria-label="Navigasi Portal Anggota">
                     @foreach ($navItems as $item)
                         @php $isActive = request()->routeIs($item['active']); @endphp
                         <a
@@ -130,7 +149,7 @@
                         @csrf
                         <button
                             type="submit"
-                            class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-text-main transition-colors duration-150 cursor-pointer"
+                            class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3 py-1.5 text-xs font-medium text-text-main transition-colors duration-150 cursor-pointer"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />

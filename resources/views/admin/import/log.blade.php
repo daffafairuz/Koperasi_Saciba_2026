@@ -12,7 +12,7 @@
             </div>
             <a
                 href="{{ route('admin.import.index') }}"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150 self-start sm:self-auto"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150 self-start sm:self-auto"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m12 19-7-7 7-7" />
@@ -69,7 +69,7 @@
             @if (! empty($log->ringkasan_json))
                 <div class="pt-4 border-t border-surface-border space-y-3">
                     @foreach ($log->ringkasan_json as $key => $val)
-                        <div class="rounded-lg bg-slate-50 border border-surface-border p-4">
+                        <div class="rounded-lg bg-stone-50 border border-surface-border p-4">
                             <p class="text-xs font-medium uppercase tracking-wider text-text-muted">{{ str_replace('_', ' ', $key) }}</p>
                             @if (is_array($val))
                                 <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">

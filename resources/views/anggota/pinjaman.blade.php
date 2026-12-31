@@ -45,14 +45,14 @@
                             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                                 <div>
                                     <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $isBarang ? 'bg-slate-100 text-text-main' : 'bg-status-success-bg text-status-success-text' }}">
+                                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $isBarang ? 'bg-stone-100 text-text-main' : 'bg-status-success-bg text-status-success-text' }}">
                                             {{ $isBarang ? 'PINJAMAN BARANG' : 'PINJAMAN UANG' }}
                                         </span>
                                         <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $isBerjalan ? 'bg-status-warning-bg text-status-warning-text' : 'bg-status-success-bg text-status-success-text' }}">
                                             {{ $pinjaman->status }}
                                         </span>
                                         @if ($pinjaman->is_migrasi)
-                                            <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-text-muted">
+                                            <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-text-muted">
                                                 Migrasi
                                             </span>
                                         @endif
@@ -76,7 +76,7 @@
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-lg bg-slate-50 border border-surface-border p-3.5 text-xs">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-lg bg-stone-50 border border-surface-border p-3.5 text-xs">
                                 <div>
                                     <p class="text-text-muted">Pokok Pinjaman</p>
                                     <p class="mt-0.5 tabular-nums font-semibold text-text-main">{{ format_rupiah($pinjaman->pokok_pinjaman) }}</p>
@@ -101,7 +101,7 @@
                                         <span class="text-text-muted">Progres Pelunasan</span>
                                         <span class="tabular-nums font-semibold text-text-main">{{ $persenLunas }}%</span>
                                     </div>
-                                    <div class="h-2 rounded-md bg-slate-100 overflow-hidden">
+                                    <div class="h-2 rounded-md bg-stone-100 overflow-hidden">
                                         <div class="h-full bg-brand-secondary transition-all duration-300" style="width: {{ $persenLunas }}%"></div>
                                     </div>
                                 </div>
@@ -110,7 +110,7 @@
                                     type="button"
                                     @click="open = !open"
                                     :aria-expanded="open.toString()"
-                                    class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-xs font-medium text-text-main transition-colors duration-150 cursor-pointer shrink-0"
+                                    class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-xs font-medium text-text-main transition-colors duration-150 cursor-pointer shrink-0"
                                 >
                                     <span x-text="open ? 'Tutup Jadwal Cicilan' : 'Lihat Jadwal Cicilan'">Lihat Jadwal Cicilan</span>
                                     <svg
@@ -133,7 +133,7 @@
                         <div x-show="open" x-transition x-cloak class="border-t border-surface-border">
                             <div class="overflow-x-auto">
                                 <table class="min-w-full divide-y divide-surface-border text-sm">
-                                    <thead class="bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted">
+                                    <thead class="bg-stone-50 text-xs font-medium uppercase tracking-wider text-text-muted">
                                         <tr>
                                             <th class="px-4 py-2.5 text-left">Cicilan Ke</th>
                                             <th class="px-4 py-2.5 text-left">Jatuh Tempo</th>
@@ -157,7 +157,7 @@
                                                     default => 'BELUM BAYAR',
                                                 };
                                             @endphp
-                                            <tr class="hover:bg-slate-50/70 transition-colors">
+                                            <tr class="hover:bg-stone-50/70 transition-colors">
                                                 <td class="px-4 py-3 tabular-nums font-medium text-text-main whitespace-nowrap">
                                                     Cicilan {{ $cicilan->cicilan_ke }}
                                                 </td>

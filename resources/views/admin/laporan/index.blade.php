@@ -7,9 +7,9 @@
     <div class="max-w-7xl mx-auto space-y-6">
         {{-- Header --}}
         <section class="rounded-xl bg-brand-primary text-white border border-brand-primary p-6">
-            <p class="text-xs font-medium text-slate-300">Format Excel (.xlsx) &amp; CSV UTF-8</p>
+            <p class="text-xs font-medium text-green-100">Format Excel (.xlsx) &amp; CSV UTF-8</p>
             <h2 class="mt-1 text-2xl font-semibold tracking-tight text-white">Laporan Keuangan Siap Unduh</h2>
-            <p class="mt-1 text-sm text-slate-300 max-w-2xl">
+            <p class="mt-1 text-sm text-green-100 max-w-2xl">
                 Seluruh file .xlsx dilengkapi formula Excel (=SUM dan saldo berjalan), format Rupiah numerik, Freeze Panes, AutoFilter, serta proteksi terhadap injeksi formula.
             </p>
         </section>
@@ -38,7 +38,7 @@
                 </div>
                 <div class="flex items-center gap-2 pt-3 border-t border-surface-border">
                     <button type="submit" name="format" value="xlsx" class="flex-1 rounded-lg bg-brand-secondary hover:bg-brand-secondary-hover px-4 py-2 text-sm font-medium text-white cursor-pointer transition-colors duration-150">Unduh .XLSX</button>
-                    <button type="submit" name="format" value="csv" class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer transition-colors duration-150">Unduh .CSV</button>
+                    <button type="submit" name="format" value="csv" class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer transition-colors duration-150">Unduh .CSV</button>
                 </div>
             </form>
 
@@ -76,7 +76,7 @@
                 </div>
                 <div class="flex items-center gap-2 pt-3 border-t border-surface-border">
                     <button type="submit" name="format" value="xlsx" class="flex-1 rounded-lg bg-brand-secondary hover:bg-brand-secondary-hover px-4 py-2 text-sm font-medium text-white cursor-pointer transition-colors duration-150">Unduh .XLSX</button>
-                    <button type="submit" name="format" value="csv" class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer transition-colors duration-150">Unduh .CSV</button>
+                    <button type="submit" name="format" value="csv" class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer transition-colors duration-150">Unduh .CSV</button>
                 </div>
             </form>
 
@@ -112,7 +112,7 @@
                 </div>
                 <div class="flex items-center gap-2 pt-3 border-t border-surface-border">
                     <button type="submit" name="format" value="xlsx" class="flex-1 rounded-lg bg-brand-secondary hover:bg-brand-secondary-hover px-4 py-2 text-sm font-medium text-white cursor-pointer transition-colors duration-150">Unduh .XLSX</button>
-                    <button type="submit" name="format" value="csv" class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer transition-colors duration-150">Unduh .CSV</button>
+                    <button type="submit" name="format" value="csv" class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer transition-colors duration-150">Unduh .CSV</button>
                 </div>
             </form>
 
@@ -148,7 +148,7 @@
                 </div>
                 <div class="flex items-center gap-2 pt-3 border-t border-surface-border">
                     <button type="submit" name="format" value="xlsx" class="flex-1 rounded-lg bg-brand-secondary hover:bg-brand-secondary-hover px-4 py-2 text-sm font-medium text-white cursor-pointer transition-colors duration-150">Unduh .XLSX</button>
-                    <button type="submit" name="format" value="csv" class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer transition-colors duration-150">Unduh .CSV</button>
+                    <button type="submit" name="format" value="csv" class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer transition-colors duration-150">Unduh .CSV</button>
                 </div>
             </form>
 
@@ -193,7 +193,7 @@
                 </div>
                 <div class="flex items-center gap-2 pt-3 border-t border-surface-border">
                     <button type="submit" name="format" value="xlsx" class="flex-1 rounded-lg bg-brand-secondary hover:bg-brand-secondary-hover px-4 py-2 text-sm font-medium text-white cursor-pointer transition-colors duration-150">Unduh .XLSX</button>
-                    <button type="submit" name="format" value="csv" class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer transition-colors duration-150">Unduh .CSV</button>
+                    <button type="submit" name="format" value="csv" class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer transition-colors duration-150">Unduh .CSV</button>
                 </div>
             </form>
 

@@ -28,9 +28,9 @@
         {{-- 3 Kartu Ringkasan --}}
         <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="rounded-xl bg-brand-primary text-white border border-brand-primary p-5">
-                <p class="text-xs font-medium text-slate-300">Kas Tersedia untuk Pencairan</p>
+                <p class="text-xs font-medium text-green-100">Kas Tersedia untuk Pencairan</p>
                 <p class="mt-2 tabular-nums text-2xl font-semibold text-white">{{ format_rupiah($totalKasKoperasi) }}</p>
-                <p class="mt-1.5 text-xs text-slate-300">Batas maksimal pokok pinjaman baru yang dapat dicairkan.</p>
+                <p class="mt-1.5 text-xs text-green-100">Batas maksimal pokok pinjaman baru yang dapat dicairkan.</p>
             </div>
 
             <div class="rounded-xl bg-surface-card border border-surface-border p-5">
@@ -104,7 +104,7 @@
                     @if ($keyword !== '' || $jenisFilter !== 'SEMUA' || $statusFilter !== 'SEMUA')
                         <a
                             href="{{ route('admin.pinjaman.index') }}"
-                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150"
+                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150"
                         >
                             Reset
                         </a>
@@ -122,7 +122,7 @@
             @else
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-surface-border text-sm">
-                        <thead class="bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted">
+                        <thead class="bg-stone-50 text-xs font-medium uppercase tracking-wider text-text-muted">
                             <tr>
                                 <th class="px-5 py-3 text-left">Kontrak &amp; Peminjam</th>
                                 <th class="px-5 py-3 text-center">Jenis</th>
@@ -142,12 +142,12 @@
                                     $isBarang = $pinjaman->jenis_pinjaman === \App\Models\Pinjaman::JENIS_BARANG;
                                     $isBerjalan = $pinjaman->status === \App\Models\Pinjaman::STATUS_BERJALAN;
                                 @endphp
-                                <tr class="hover:bg-slate-50/70 transition-colors">
+                                <tr class="hover:bg-stone-50/70 transition-colors">
                                     <td class="px-5 py-3.5">
                                         <div class="flex items-center gap-1.5 flex-wrap">
                                             <p class="tabular-nums font-medium text-text-main">{{ $pinjaman->nomor_pinjaman }}</p>
                                             @if ($pinjaman->is_migrasi)
-                                                <span class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-text-muted">Migrasi</span>
+                                                <span class="rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-text-muted">Migrasi</span>
                                             @endif
                                         </div>
                                         <p class="text-xs font-medium text-text-main mt-0.5">
@@ -159,7 +159,7 @@
                                         </p>
                                     </td>
                                     <td class="px-5 py-3.5 text-center whitespace-nowrap">
-                                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $isBarang ? 'bg-slate-100 text-text-main' : 'bg-status-success-bg text-status-success-text' }}">
+                                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $isBarang ? 'bg-stone-100 text-text-main' : 'bg-status-success-bg text-status-success-text' }}">
                                             {{ $pinjaman->jenis_pinjaman }}
                                         </span>
                                         <p class="tabular-nums text-xs text-text-muted mt-0.5">Margin {{ number_format((float) $pinjaman->persen_margin, 0) }}%</p>
@@ -176,7 +176,7 @@
                                             <span class="tabular-nums text-text-muted">{{ $pinjaman->cicilan_lunas_count }}/{{ $pinjaman->tenor_bulan }} bln</span>
                                             <span class="tabular-nums font-medium text-text-main">{{ $persenLunas }}%</span>
                                         </div>
-                                        <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                                        <div class="h-1.5 rounded-full bg-stone-100 overflow-hidden">
                                             <div class="h-full rounded-full bg-brand-secondary" style="width: {{ $persenLunas }}%"></div>
                                         </div>
                                     </td>
@@ -188,7 +188,7 @@
                                     <td class="px-5 py-3.5 text-right whitespace-nowrap">
                                         <a
                                             href="{{ route('admin.pinjaman.show', $pinjaman) }}"
-                                            class="inline-flex items-center rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-text-main transition-colors duration-150"
+                                            class="inline-flex items-center rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3 py-1.5 text-xs font-medium text-text-main transition-colors duration-150"
                                         >
                                             Detail Cicilan
                                         </a>

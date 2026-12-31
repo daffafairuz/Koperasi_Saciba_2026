@@ -14,7 +14,7 @@
             </div>
             <a
                 href="{{ route('admin.anggota.show', $anggota) }}"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3.5 py-2 text-xs font-medium text-text-main transition-colors duration-150 shrink-0"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3.5 py-2 text-xs font-medium text-text-main transition-colors duration-150 shrink-0"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m12 19-7-7 7-7" />
@@ -137,7 +137,7 @@
                 <div class="pt-4 border-t border-surface-border flex items-center justify-end gap-3">
                     <a
                         href="{{ route('admin.anggota.show', $anggota) }}"
-                        class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150"
+                        class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150"
                     >
                         Batal
                     </a>

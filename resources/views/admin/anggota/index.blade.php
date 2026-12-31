@@ -41,7 +41,7 @@
                         name="q"
                         value="{{ $keyword }}"
                         placeholder="Cari nama lengkap, nomor anggota, atau nomor HP..."
-                        class="w-full rounded-lg border border-surface-border pl-9 pr-4 py-2 text-sm text-text-main placeholder:text-slate-400 focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20 transition-colors"
+                        class="w-full rounded-lg border border-surface-border pl-9 pr-4 py-2 text-sm text-text-main placeholder:text-stone-400 focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20 transition-colors"
                     >
                 </div>
 
@@ -65,7 +65,7 @@
                     @if ($keyword !== '' || $statusFilter !== 'SEMUA')
                         <a
                             href="{{ route('admin.anggota.index') }}"
-                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150"
+                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150"
                         >
                             Reset
                         </a>
@@ -83,7 +83,7 @@
             @else
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-surface-border text-sm">
-                        <thead class="bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted">
+                        <thead class="bg-stone-50 text-xs font-medium uppercase tracking-wider text-text-muted">
                             <tr>
                                 <th class="px-5 py-3 text-left">Anggota</th>
                                 <th class="px-5 py-3 text-left">Nomor HP</th>
@@ -95,7 +95,7 @@
                         </thead>
                         <tbody class="divide-y divide-surface-border bg-surface-card">
                             @foreach ($daftarAnggota as $anggota)
-                                <tr class="hover:bg-slate-50/70 transition-colors">
+                                <tr class="hover:bg-stone-50/70 transition-colors">
                                     <td class="px-5 py-3.5 whitespace-nowrap">
                                         <p class="font-medium text-text-main">{{ $anggota->nama_lengkap }}</p>
                                         <p class="text-xs text-text-muted">
@@ -107,7 +107,7 @@
                                         {{ $anggota->no_hp }}
                                     </td>
                                     <td class="px-5 py-3.5 text-center whitespace-nowrap">
-                                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $anggota->isAdmin() ? 'bg-brand-primary text-white' : 'bg-slate-100 text-text-muted' }}">
+                                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $anggota->isAdmin() ? 'bg-brand-primary text-white' : 'bg-stone-100 text-text-muted' }}">
                                             {{ $anggota->peran }}
                                         </span>
                                     </td>
@@ -129,13 +129,13 @@
                                         <div class="inline-flex items-center gap-2">
                                             <a
                                                 href="{{ route('admin.anggota.show', $anggota) }}"
-                                                class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-text-main transition-colors duration-150"
+                                                class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3 py-1.5 text-xs font-medium text-text-main transition-colors duration-150"
                                             >
                                                 Detail
                                             </a>
                                             <a
                                                 href="{{ route('admin.anggota.edit', $anggota) }}"
-                                                class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-text-muted hover:text-text-main transition-colors duration-150"
+                                                class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3 py-1.5 text-xs font-medium text-text-muted hover:text-text-main transition-colors duration-150"
                                             >
                                                 Edit
                                             </a>

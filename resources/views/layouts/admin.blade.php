@@ -18,18 +18,18 @@
                 theme: {
                     extend: {
                         colors: {
-                            'brand-primary': '#1E293B',
-                            'brand-primary-hover': '#0F172A',
-                            'brand-secondary': '#0D9488',
-                            'brand-secondary-hover': '#0F766E',
-                            'brand-accent': '#EAB308',
-                            'surface-bg': '#F8FAFC',
+                            'brand-primary': '#166534',
+                            'brand-primary-hover': '#14532D',
+                            'brand-secondary': '#15803D',
+                            'brand-secondary-hover': '#166534',
+                            'brand-accent': '#CA8A04',
+                            'surface-bg': '#FAF9F6',
                             'surface-card': '#FFFFFF',
-                            'surface-border': '#E2E8F0',
-                            'text-main': '#0F172A',
-                            'text-muted': '#64748B',
-                            'status-success-text': '#0F766E',
-                            'status-success-bg': '#F0FDFA',
+                            'surface-border': '#E7E5E4',
+                            'text-main': '#1C1917',
+                            'text-muted': '#78716C',
+                            'status-success-text': '#166534',
+                            'status-success-bg': '#F0FDF4',
                             'status-warning-text': '#B45309',
                             'status-warning-bg': '#FFFBEB',
                             'status-danger-text': '#B91C1C',
@@ -48,14 +48,50 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
         body {
-            background-color: #F8FAFC;
-            color: #0F172A;
+            background-color: #FAF9F6;
+            color: #1C1917;
             font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
             -webkit-font-smoothing: antialiased;
         }
         h1, h2, h3, h4 {
             font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
             letter-spacing: -0.025em;
+        }
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #D6D3D1 transparent;
+        }
+        *::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        *::-webkit-scrollbar-track,
+        *::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+        *::-webkit-scrollbar-thumb {
+            background-color: #E7E5E4;
+            border-radius: 9999px;
+        }
+        *::-webkit-scrollbar-thumb:hover {
+            background-color: #D6D3D1;
+        }
+        .sidebar-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: transparent transparent;
+        }
+        .sidebar-scroll:hover {
+            scrollbar-color: #E7E5E4 transparent;
+        }
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background-color: transparent;
+            border-radius: 9999px;
+        }
+        .sidebar-scroll:hover::-webkit-scrollbar-thumb {
+            background-color: #E7E5E4;
         }
         [x-cloak] {
             display: none !important;
@@ -150,32 +186,24 @@
             x-cloak
             x-transition.opacity
             @click="sidebarOpen = false"
-            class="print:hidden fixed inset-0 z-40 bg-slate-900/50 lg:hidden"
+            class="print:hidden fixed inset-0 z-40 bg-stone-900/30 lg:hidden"
         ></div>
 
-        {{-- Sidebar Utama (Slate 800 / brand-primary) --}}
+        {{-- Sidebar Utama (Light Editorial: putih bersih, border kanan tipis) --}}
         <aside
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-            class="print:hidden fixed inset-y-0 left-0 z-50 w-64 bg-brand-primary text-slate-100 flex flex-col transition-transform duration-150 lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen shrink-0 border-r border-slate-700/60"
+            class="print:hidden fixed inset-y-0 left-0 z-50 w-64 bg-white text-text-main flex flex-col transition-transform duration-150 lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen shrink-0 border-r border-stone-200/80"
         >
-            {{-- Header Brand --}}
-            <div class="h-16 px-5 flex items-center justify-between border-b border-slate-700/60">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-w-0">
-                    <div class="h-9 w-9 rounded-lg bg-brand-secondary text-white flex items-center justify-center shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 21h18" />
-                            <path d="M3 10h18" />
-                            <path d="M5 6l7-3 7 3" />
-                            <path d="M4 10v11" />
-                            <path d="M20 10v11" />
-                            <path d="M8 14v3" />
-                            <path d="M12 14v3" />
-                            <path d="M16 14v3" />
-                        </svg>
-                    </div>
+            {{-- Header Brand: Monogram Kustom SVG (28x28) + Wordmark --}}
+            <div class="h-16 px-5 flex items-center justify-between border-b border-stone-200/80">
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 min-w-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+                        <path d="M11.5 6.5C7.634 6.5 4.5 9.634 4.5 13.5C4.5 17.366 7.634 20.5 11.5 20.5C13.75 20.5 15.752 19.438 17.032 17.788" stroke="#123524" stroke-width="2.1" stroke-linecap="round" />
+                        <path d="M16.5 21.5C20.366 21.5 23.5 18.366 23.5 14.5C23.5 10.634 20.366 7.5 16.5 7.5C14.25 7.5 12.248 8.562 10.968 10.212" stroke="#4D7C62" stroke-width="2.1" stroke-linecap="round" />
+                    </svg>
                     <div class="min-w-0">
-                        <p class="font-display text-sm font-semibold text-white truncate">Berkah Saciba</p>
-                        <p class="text-[11px] text-slate-300 truncate">Panel Pengurus</p>
+                        <p class="font-display text-sm font-bold tracking-tight text-[#1C1917] leading-tight truncate">Berkah Saciba</p>
+                        <p class="text-[11px] text-stone-400 truncate">Panel Pengurus</p>
                     </div>
                 </a>
 
@@ -183,7 +211,7 @@
                     type="button"
                     @click="sidebarOpen = false"
                     aria-label="Tutup navigasi"
-                    class="lg:hidden rounded-lg p-1.5 text-slate-300 hover:bg-slate-700 hover:text-white cursor-pointer"
+                    class="lg:hidden rounded-lg p-1.5 text-stone-400 hover:bg-stone-50 hover:text-stone-900 cursor-pointer transition-colors"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M18 6 6 18" />
@@ -193,18 +221,22 @@
             </div>
 
             {{-- Navigasi --}}
-            <nav class="flex-1 px-3 py-5 space-y-5 overflow-y-auto" aria-label="Navigasi Admin">
+            <nav class="sidebar-scroll flex-1 px-3 py-5 space-y-6 overflow-y-auto" aria-label="Navigasi Admin">
                 @foreach ($menuGroups as $group)
                     <div>
-                        <p class="px-3 mb-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                        <p class="px-3 mb-2 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
                             {{ $group['heading'] }}
                         </p>
-                        <div class="space-y-1">
+                        <div class="space-y-0.5">
                             @foreach ($group['items'] as $menu)
                                 <a
                                     href="{{ $menu['href'] }}"
-                                    class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-150 {{ $menu['active'] ? 'bg-brand-secondary text-white' : 'text-slate-200 hover:bg-slate-700/70 hover:text-white' }}"
+                                    class="group relative flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors duration-150 {{ $menu['active'] ? 'bg-[#123524]/[0.06] text-[#123524] font-semibold' : 'font-medium text-stone-600 hover:bg-stone-50 hover:text-stone-900' }}"
                                 >
+                                    @if ($menu['active'])
+                                        <span class="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full bg-[#123524]" aria-hidden="true"></span>
+                                    @endif
+                                    <span class="shrink-0 {{ $menu['active'] ? 'text-[#123524]' : 'text-stone-400 group-hover:text-stone-700' }} transition-colors duration-150">
                                     @switch($menu['icon'])
                                         @case('layout-dashboard')
                                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -272,6 +304,7 @@
                                             </svg>
                                             @break
                                     @endswitch
+                                    </span>
                                     <span class="truncate">{{ $menu['label'] }}</span>
                                 </a>
                             @endforeach
@@ -280,18 +313,18 @@
                 @endforeach
             </nav>
 
-            {{-- Footer Sidebar --}}
-            <div class="p-3 border-t border-slate-700/60 space-y-2">
+            {{-- Footer Sidebar Ringkas --}}
+            <div class="p-3 border-t border-stone-200/80 space-y-1.5">
                 @if ($admin->wajib_simpanan)
                     <a
                         href="{{ route('anggota.dashboard') }}"
-                        class="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 bg-slate-700/50 hover:bg-slate-700 px-3 py-2 text-xs font-medium text-slate-100 transition-colors duration-150"
+                        class="w-full flex items-center justify-between gap-2 rounded-lg bg-stone-50 hover:bg-stone-100 px-3 py-2.5 text-xs font-medium text-stone-700 transition-colors duration-150"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                            <circle cx="12" cy="7" r="4" />
+                        <span class="truncate">Lihat Mode Anggota Saya</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-stone-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
                         </svg>
-                        <span>Lihat Mode Anggota Saya</span>
                     </a>
                 @endif
 
@@ -299,7 +332,7 @@
                     @csrf
                     <button
                         type="submit"
-                        class="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 bg-transparent hover:bg-slate-700/70 px-3 py-2 text-xs font-medium text-slate-200 transition-colors duration-150 cursor-pointer"
+                        class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-stone-500 hover:text-rose-700 hover:bg-rose-50/60 transition-colors duration-150 cursor-pointer"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -319,7 +352,7 @@
                     <button
                         type="button"
                         @click="sidebarOpen = true"
-                        class="lg:hidden rounded-lg border border-surface-border bg-surface-card p-2 text-text-muted hover:bg-slate-50 hover:text-text-main cursor-pointer"
+                        class="lg:hidden rounded-lg border border-surface-border bg-surface-card p-2 text-text-muted hover:bg-stone-50 hover:text-text-main cursor-pointer"
                         aria-label="Buka menu"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">

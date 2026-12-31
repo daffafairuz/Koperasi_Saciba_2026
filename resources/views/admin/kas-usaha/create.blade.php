@@ -12,7 +12,7 @@
             </div>
             <a
                 href="{{ route('admin.kas-usaha.index') }}"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150 shrink-0"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150 shrink-0"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m12 19-7-7 7-7" />
@@ -25,8 +25,8 @@
         {{-- Ringkasan Saldo Kas Tersedia --}}
         <div class="rounded-xl bg-brand-primary text-white border border-brand-primary p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-                <p class="text-xs font-medium text-slate-300">Saldo Kas Koperasi Tersedia</p>
-                <p class="text-xs text-slate-300 mt-0.5">Pengeluaran kas (KELUAR) tidak dapat melebihi saldo ini.</p>
+                <p class="text-xs font-medium text-green-100">Saldo Kas Koperasi Tersedia</p>
+                <p class="text-xs text-green-100 mt-0.5">Pengeluaran kas (KELUAR) tidak dapat melebihi saldo ini.</p>
             </div>
             <p class="tabular-nums text-2xl font-semibold text-white shrink-0">{{ format_rupiah($totalKasKoperasi) }}</p>
         </div>
@@ -129,7 +129,7 @@
                 <div class="pt-2 border-t border-surface-border flex items-center justify-end gap-3">
                     <a
                         href="{{ route('admin.kas-usaha.index') }}"
-                        class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150"
+                        class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150"
                     >
                         Batal
                     </a>

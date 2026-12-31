@@ -42,7 +42,7 @@
             <div class="flex items-center gap-2.5 flex-wrap shrink-0">
                 <a
                     href="{{ route('admin.import.index') }}"
-                    class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150"
+                    class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150"
                 >
                     Batal &amp; Upload Ulang
                 </a>
@@ -137,7 +137,7 @@
                     @endphp
                     <div class="overflow-x-auto max-h-[28rem] overflow-y-auto">
                         <table class="min-w-full divide-y divide-surface-border text-xs">
-                            <thead class="bg-slate-50 sticky top-0 z-10 text-xs font-medium uppercase tracking-wider text-text-muted">
+                            <thead class="bg-stone-50 sticky top-0 z-10 text-xs font-medium uppercase tracking-wider text-text-muted">
                                 <tr>
                                     <th class="px-4 py-2.5 text-left whitespace-nowrap">Baris</th>
                                     <th class="px-4 py-2.5 text-center whitespace-nowrap">Aksi</th>
@@ -153,11 +153,11 @@
                                         $badge = match ($row['action']) {
                                             'CREATE' => 'bg-status-success-bg text-status-success-text',
                                             'UPDATE' => 'bg-status-warning-bg text-status-warning-text',
-                                            'SKIP' => 'bg-slate-100 text-text-muted',
+                                            'SKIP' => 'bg-stone-100 text-text-muted',
                                             default => 'bg-status-danger-bg text-status-danger-text',
                                         };
                                     @endphp
-                                    <tr class="{{ $row['action'] === 'ERROR' ? 'bg-red-50/40' : 'hover:bg-slate-50/70 transition-colors' }}">
+                                    <tr class="{{ $row['action'] === 'ERROR' ? 'bg-red-50/40' : 'hover:bg-stone-50/70 transition-colors' }}">
                                         <td class="px-4 py-2.5 tabular-nums text-text-muted">{{ $row['row'] }}</td>
                                         <td class="px-4 py-2.5 text-center">
                                             <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $badge }}">
@@ -184,7 +184,7 @@
                         </table>
                     </div>
                     @if (count($section['rows']) > 200)
-                        <div class="px-5 py-2.5 bg-slate-50 border-t border-surface-border text-xs text-text-muted">
+                        <div class="px-5 py-2.5 bg-stone-50 border-t border-surface-border text-xs text-text-muted">
                             Menampilkan 200 baris pertama dari total {{ count($section['rows']) }} baris. Seluruh baris tetap akan diproses saat konfirmasi.
                         </div>
                     @endif
@@ -205,7 +205,7 @@
                 x-cloak
                 x-transition.opacity
                 @click.self="if (!isSubmitting) { confirmModalOpen = false; }"
-                class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+                class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40"
                 role="dialog"
                 aria-modal="true"
             >
@@ -217,7 +217,7 @@
                         </p>
                     </div>
 
-                    <dl class="rounded-lg bg-slate-50 border border-surface-border p-4 space-y-2 text-sm">
+                    <dl class="rounded-lg bg-stone-50 border border-surface-border p-4 space-y-2 text-sm">
                         <div class="flex justify-between gap-3">
                             <dt class="text-xs text-text-muted">File Sumber</dt>
                             <dd class="text-xs font-medium text-text-main truncate max-w-[60%]">{{ $preview['nama_file_asli'] }}</dd>
@@ -241,7 +241,7 @@
                             type="button"
                             @click="confirmModalOpen = false"
                             :disabled="isSubmitting"
-                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer disabled:opacity-50"
+                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-sm font-medium text-text-main cursor-pointer disabled:opacity-50"
                         >
                             Periksa Kembali
                         </button>

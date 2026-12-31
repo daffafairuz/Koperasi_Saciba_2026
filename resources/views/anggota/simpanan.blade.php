@@ -124,7 +124,7 @@
                 {{-- Tabel Desktop --}}
                 <div class="hidden sm:block overflow-x-auto">
                     <table class="min-w-full divide-y divide-surface-border text-sm">
-                        <thead class="bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted">
+                        <thead class="bg-stone-50 text-xs font-medium uppercase tracking-wider text-text-muted">
                             <tr>
                                 <th class="px-5 py-3 text-left">Periode</th>
                                 <th class="px-5 py-3 text-right">Tagihan</th>
@@ -148,7 +148,7 @@
                                         default => 'BELUM BAYAR',
                                     };
                                 @endphp
-                                <tr class="hover:bg-slate-50/70 transition-colors">
+                                <tr class="hover:bg-stone-50/70 transition-colors">
                                     <td class="px-5 py-3.5 whitespace-nowrap">
                                         <p class="font-medium text-text-main">{{ format_periode($tagihan->periode) }}</p>
                                         <p class="tabular-nums text-xs text-text-muted">{{ $tagihan->periode }}</p>

@@ -33,7 +33,7 @@
                         <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $anggota->isAktif() ? 'bg-status-success-bg text-status-success-text' : 'bg-status-danger-bg text-status-danger-text' }}">
                             {{ $anggota->status }}
                         </span>
-                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $anggota->isAdmin() ? 'bg-brand-primary text-white' : 'bg-slate-100 text-text-muted' }}">
+                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $anggota->isAdmin() ? 'bg-brand-primary text-white' : 'bg-stone-100 text-text-muted' }}">
                             {{ $anggota->peran }}
                         </span>
                     </div>
@@ -52,7 +52,7 @@
                 <div class="flex items-center gap-2.5 flex-wrap">
                     <a
                         href="{{ route('admin.anggota.edit', $anggota) }}"
-                        class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-xs font-medium text-text-main transition-colors duration-150"
+                        class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-xs font-medium text-text-main transition-colors duration-150"
                     >
                         Edit Profil
                     </a>
@@ -132,7 +132,7 @@
             @else
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-surface-border text-sm">
-                        <thead class="bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted">
+                        <thead class="bg-stone-50 text-xs font-medium uppercase tracking-wider text-text-muted">
                             <tr>
                                 <th class="px-5 py-3 text-left">Nomor &amp; Jenis</th>
                                 <th class="px-5 py-3 text-left">Tanggal Cair</th>
@@ -143,11 +143,11 @@
                         </thead>
                         <tbody class="divide-y divide-surface-border bg-surface-card">
                             @foreach ($anggota->pinjaman as $pinjaman)
-                                <tr class="hover:bg-slate-50/70 transition-colors">
+                                <tr class="hover:bg-stone-50/70 transition-colors">
                                     <td class="px-5 py-3.5">
                                         <p class="tabular-nums font-medium text-text-main">
                                             {{ $pinjaman->nomor_pinjaman }}
-                                            <span class="ml-1 inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $pinjaman->jenis_pinjaman === \App\Models\Pinjaman::JENIS_BARANG ? 'bg-slate-100 text-text-main' : 'bg-status-success-bg text-status-success-text' }}">
+                                            <span class="ml-1 inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $pinjaman->jenis_pinjaman === \App\Models\Pinjaman::JENIS_BARANG ? 'bg-stone-100 text-text-main' : 'bg-status-success-bg text-status-success-text' }}">
                                                 {{ $pinjaman->jenis_pinjaman }}
                                             </span>
                                         </p>
@@ -191,7 +191,7 @@
             @else
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-surface-border text-sm">
-                        <thead class="bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted">
+                        <thead class="bg-stone-50 text-xs font-medium uppercase tracking-wider text-text-muted">
                             <tr>
                                 <th class="px-5 py-3 text-left">Waktu Perubahan</th>
                                 <th class="px-5 py-3 text-left">Perubahan Status</th>
@@ -201,7 +201,7 @@
                         </thead>
                         <tbody class="divide-y divide-surface-border bg-surface-card">
                             @foreach ($anggota->riwayatStatus as $riwayat)
-                                <tr class="hover:bg-slate-50/70 transition-colors">
+                                <tr class="hover:bg-stone-50/70 transition-colors">
                                     <td class="px-5 py-3.5 text-text-muted tabular-nums whitespace-nowrap">
                                         {{ ($riwayat->tanggal_disetujui ?? $riwayat->created_at)->translatedFormat('d M Y, H:i') }}
                                     </td>
@@ -231,7 +231,7 @@
             x-show="modalStatusOpen"
             x-cloak
             x-transition.opacity
-            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40"
             @click.self="modalStatusOpen = false"
             role="dialog"
             aria-modal="true"
@@ -247,7 +247,7 @@
                             Data anggota berstatus KELUAR tidak dihapus, tetapi akses login otomatis diblokir.
                         </p>
                     </div>
-                    <button type="button" @click="modalStatusOpen = false" aria-label="Tutup modal" class="rounded-lg p-1 text-text-muted hover:bg-slate-50 hover:text-text-main cursor-pointer">
+                    <button type="button" @click="modalStatusOpen = false" aria-label="Tutup modal" class="rounded-lg p-1 text-text-muted hover:bg-stone-50 hover:text-text-main cursor-pointer">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 6 6 18" />
                             <path d="m6 6 12 12" />
@@ -318,14 +318,14 @@
                         <button
                             type="button"
                             @click="modalStatusOpen = false"
-                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-xs font-medium text-text-main cursor-pointer"
+                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-xs font-medium text-text-main cursor-pointer"
                         >
                             Batal
                         </button>
                         <button
                             type="submit"
                             :disabled="isOnlyActiveAdmin && statusBaru === '{{ \App\Models\User::STATUS_KELUAR }}'"
-                            :class="isOnlyActiveAdmin && statusBaru === '{{ \App\Models\User::STATUS_KELUAR }}' ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-status-danger-text hover:opacity-90 text-white cursor-pointer'"
+                            :class="isOnlyActiveAdmin && statusBaru === '{{ \App\Models\User::STATUS_KELUAR }}' ? 'bg-stone-200 text-stone-500 cursor-not-allowed' : 'bg-status-danger-text hover:opacity-90 text-white cursor-pointer'"
                             class="rounded-lg px-4 py-2 text-xs font-medium transition-colors"
                         >
                             Simpan Perubahan Status
@@ -340,7 +340,7 @@
             x-show="modalPasswordOpen"
             x-cloak
             x-transition.opacity
-            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40"
             @click.self="modalPasswordOpen = false"
             role="dialog"
             aria-modal="true"
@@ -356,7 +356,7 @@
                             Atur kata sandi baru untuk {{ $anggota->nama_lengkap }} (<span class="tabular-nums">{{ $anggota->no_hp }}</span>).
                         </p>
                     </div>
-                    <button type="button" @click="modalPasswordOpen = false" aria-label="Tutup modal" class="rounded-lg p-1 text-text-muted hover:bg-slate-50 hover:text-text-main cursor-pointer">
+                    <button type="button" @click="modalPasswordOpen = false" aria-label="Tutup modal" class="rounded-lg p-1 text-text-muted hover:bg-stone-50 hover:text-text-main cursor-pointer">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 6 6 18" />
                             <path d="m6 6 12 12" />
@@ -408,7 +408,7 @@
                         <button
                             type="button"
                             @click="modalPasswordOpen = false"
-                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-xs font-medium text-text-main cursor-pointer"
+                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-xs font-medium text-text-main cursor-pointer"
                         >
                             Batal
                         </button>

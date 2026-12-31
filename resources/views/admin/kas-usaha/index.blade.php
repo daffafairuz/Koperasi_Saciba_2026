@@ -28,9 +28,9 @@
         {{-- 3 Kartu Ringkasan Saldo --}}
         <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="rounded-xl bg-brand-primary text-white border border-brand-primary p-5">
-                <p class="text-xs font-medium text-slate-300">Total Kas Koperasi Saat Ini</p>
+                <p class="text-xs font-medium text-green-100">Total Kas Koperasi Saat Ini</p>
                 <p class="mt-2 tabular-nums text-2xl font-semibold text-white">{{ format_rupiah($totalKasKoperasi) }}</p>
-                <p class="mt-1.5 text-xs text-slate-300">Saldo kas aktual termasuk setoran anggota dan pencairan pinjaman.</p>
+                <p class="mt-1.5 text-xs text-green-100">Saldo kas aktual termasuk setoran anggota dan pencairan pinjaman.</p>
             </div>
 
             <div class="rounded-xl bg-surface-card border border-surface-border p-5">
@@ -81,7 +81,7 @@
                     @if ($jenisArusFilter !== 'SEMUA' || $kategoriFilter !== 'SEMUA')
                         <a
                             href="{{ route('admin.kas-usaha.index') }}"
-                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150"
+                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150"
                         >
                             Reset
                         </a>
@@ -92,7 +92,7 @@
 
         {{-- Tabel Riwayat Kas Usaha --}}
         <section class="rounded-xl bg-surface-card border border-surface-border overflow-hidden">
-            <div class="px-5 py-3 bg-slate-50 border-b border-surface-border flex items-center gap-2 text-xs text-text-muted">
+            <div class="px-5 py-3 bg-stone-50 border-b border-surface-border flex items-center gap-2 text-xs text-text-muted">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
                 </svg>
@@ -106,7 +106,7 @@
             @else
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-surface-border text-sm">
-                        <thead class="bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted">
+                        <thead class="bg-stone-50 text-xs font-medium uppercase tracking-wider text-text-muted">
                             <tr>
                                 <th class="px-5 py-3 text-left">Nomor &amp; Tanggal</th>
                                 <th class="px-5 py-3 text-center">Arus</th>
@@ -120,7 +120,7 @@
                                 @php
                                     $isMasuk = $transaksi->jenis_arus === \App\Models\TransaksiKasUsaha::ARUS_MASUK;
                                 @endphp
-                                <tr class="hover:bg-slate-50/70 transition-colors">
+                                <tr class="hover:bg-stone-50/70 transition-colors">
                                     <td class="px-5 py-3.5 whitespace-nowrap">
                                         <p class="tabular-nums font-medium text-text-main">{{ $transaksi->nomor_transaksi }}</p>
                                         <p class="text-xs text-text-muted tabular-nums">{{ $transaksi->tanggal_transaksi->translatedFormat('d M Y') }}</p>
@@ -131,7 +131,7 @@
                                         </span>
                                     </td>
                                     <td class="px-5 py-3.5">
-                                        <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-text-main">
+                                        <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-text-main">
                                             {{ $transaksi->kategori }}
                                         </span>
                                         <p class="mt-1 text-xs sm:text-sm text-text-main">{{ $transaksi->keterangan }}</p>

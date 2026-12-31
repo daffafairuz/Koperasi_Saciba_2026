@@ -159,7 +159,7 @@
         {{-- Pemicu Manual Tagihan SW Bulanan --}}
         <section class="bg-surface-card border border-surface-border rounded-xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div class="space-y-1">
-                <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-text-muted">
+                <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-text-muted">
                     Jadwal otomatis: tanggal 1 pukul 00:05 WIB
                 </span>
                 <h2 class="font-display text-lg font-semibold text-text-main">Penerbitan Tagihan Simpanan Wajib</h2>

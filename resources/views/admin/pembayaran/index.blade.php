@@ -64,7 +64,7 @@
                     @if ($keyword !== '' || $metodeFilter !== 'SEMUA')
                         <a
                             href="{{ route('admin.pembayaran.index') }}"
-                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150"
+                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150"
                         >
                             Reset
                         </a>
@@ -82,7 +82,7 @@
             @else
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-surface-border text-sm">
-                        <thead class="bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted">
+                        <thead class="bg-stone-50 text-xs font-medium uppercase tracking-wider text-text-muted">
                             <tr>
                                 <th class="px-5 py-3 text-left">Nomor &amp; Tanggal</th>
                                 <th class="px-5 py-3 text-left">Anggota</th>
@@ -95,7 +95,7 @@
                         </thead>
                         <tbody class="divide-y divide-surface-border bg-surface-card">
                             @foreach ($daftarPembayaran as $pembayaran)
-                                <tr class="hover:bg-slate-50/70 transition-colors">
+                                <tr class="hover:bg-stone-50/70 transition-colors">
                                     <td class="px-5 py-3.5 whitespace-nowrap">
                                         <p class="tabular-nums font-medium text-text-main">{{ $pembayaran->nomor_transaksi }}</p>
                                         <p class="text-xs text-text-muted tabular-nums">{{ $pembayaran->tanggal_bayar->translatedFormat('d M Y, H:i') }}</p>
@@ -105,7 +105,7 @@
                                         <p class="tabular-nums text-xs text-text-muted">{{ $pembayaran->anggota->nomor_anggota }}</p>
                                     </td>
                                     <td class="px-5 py-3.5 text-center whitespace-nowrap">
-                                        <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-text-main">
+                                        <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-text-main">
                                             {{ $pembayaran->metode_bayar }}
                                         </span>
                                     </td>
@@ -123,7 +123,7 @@
                                     <td class="px-5 py-3.5 text-right whitespace-nowrap">
                                         <a
                                             href="{{ route('admin.pembayaran.show', $pembayaran) }}"
-                                            class="inline-flex items-center rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-text-main transition-colors duration-150"
+                                            class="inline-flex items-center rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3 py-1.5 text-xs font-medium text-text-main transition-colors duration-150"
                                         >
                                             Lihat Struk
                                         </a>

@@ -14,22 +14,22 @@ Gunakan konfigurasi token `@theme` berikut. Jangan menulis kode warna hex secara
 
 @theme {
   /* === Brand & Accent === */
-  --color-brand-primary: #1E293B;       /* Slate 800 — Sidebar, Navbar, Tombol Utama */
-  --color-brand-primary-hover: #0F172A;
-  --color-brand-secondary: #0D9488;     /* Teal 600 — CTA, Status Lunas/Aktif */
-  --color-brand-secondary-hover: #0F766E;
-  --color-brand-accent: #EAB308;        /* Yellow 500 — Highlight/Peringatan Ringan */
+  --color-brand-primary: #166534;       /* Green 800 (Deep Forest) — Tombol Utama, Menu Aktif, Kartu Sorotan */
+  --color-brand-primary-hover: #14532D;
+  --color-brand-secondary: #15803D;     /* Green 700 — CTA Transaksi */
+  --color-brand-secondary-hover: #166534;
+  --color-brand-accent: #CA8A04;        /* Yellow 600 — Highlight Ringan */
 
   /* === Neutrals === */
-  --color-surface-bg: #F8FAFC;          /* Slate 50 — Latar halaman (tidak silau) */
-  --color-surface-card: #FFFFFF;        /* Latar card, tabel, modal */
-  --color-surface-border: #E2E8F0;      /* Slate 200 — Border tipis 1px */
-  --color-text-main: #0F172A;           /* Slate 900 — Teks utama */
-  --color-text-muted: #64748B;          /* Slate 500 — Subjudul, label, caption */
+  --color-surface-bg: #FAF9F6;          /* Warm off-white — Latar halaman */
+  --color-surface-card: #FFFFFF;        /* Card, tabel, sidebar, modal */
+  --color-surface-border: #E7E5E4;      /* Stone 200 — Border tipis 1px */
+  --color-text-main: #1C1917;           /* Stone 900 — Teks utama */
+  --color-text-muted: #78716C;          /* Stone 500 — Subjudul, label, caption */
 
   /* === Semantic Status === */
-  --color-status-success-text: #0F766E;
-  --color-status-success-bg: #F0FDFA;
+  --color-status-success-text: #166534;
+  --color-status-success-bg: #F0FDF4;
   --color-status-warning-text: #B45309;
   --color-status-warning-bg: #FFFBEB;
   --color-status-danger-text: #B91C1C;
@@ -65,6 +65,8 @@ HTML
 <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
 <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
 <link href="[https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap)" rel="stylesheet">
+Scrollbar Tipis: scrollbar-width thin + scrollbar-color #D6D3D1 transparent (lihat @layer base di app.css), tanpa scrollbar abu-abu tebal bawaan Windows.
+
 2. Tipografi & Aturan Angka Keuangan
 Heading (font-display): Outfit (font-semibold atau font-bold, tracking-tight).
 
@@ -110,9 +112,9 @@ Tabel Data (Anggota, Simpanan, Pinjaman, Cicilan):
 
 Bungkus dengan bg-surface-card border border-surface-border rounded-xl overflow-hidden.
 
-Header tabel: bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted.
+Header tabel: bg-stone-50 text-xs font-medium uppercase tracking-wider text-text-muted.
 
-Baris: divide-y divide-surface-border, hover halus hover:bg-slate-50/70 transition-colors.
+Baris: divide-y divide-surface-border, hover halus hover:bg-stone-50/70 transition-colors.
 
 Jangan membungkus tiap baris menjadi kotak terpisah.
 
@@ -120,9 +122,9 @@ Tombol:
 
 Primary: bg-brand-primary hover:bg-brand-primary-hover text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150.
 
-Secondary / CTA Hijau-Teal: bg-brand-secondary hover:bg-brand-secondary-hover text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150.
+Secondary / CTA Hijau Hutan: bg-brand-secondary hover:bg-brand-secondary-hover text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150.
 
-Outline / Netral: bg-surface-card hover:bg-slate-50 text-text-main border border-surface-border rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150.
+Outline / Netral: bg-surface-card hover:bg-stone-50 text-text-main border border-surface-border rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150.
 
 Badge Status (rounded-md px-2 py-0.5 text-xs font-medium):
 

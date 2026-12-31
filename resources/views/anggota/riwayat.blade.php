@@ -23,7 +23,7 @@
             <div class="space-y-4">
                 @foreach ($daftarPembayaran as $pembayaran)
                     <article class="bg-surface-card border border-surface-border rounded-xl overflow-hidden">
-                        <div class="px-5 py-4 bg-slate-50 border-b border-surface-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div class="px-5 py-4 bg-stone-50 border-b border-surface-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div>
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <h2 class="font-display tabular-nums text-base font-semibold text-text-main">{{ $pembayaran->nomor_transaksi }}</h2>
@@ -50,7 +50,7 @@
                                 @php
                                     if ($detail->jenis_pembayaran === \App\Models\DetailPembayaran::JENIS_SIMPANAN_POKOK) {
                                         $jenisLabel = 'Simpanan Pokok';
-                                        $jenisClass = 'bg-slate-100 text-text-main';
+                                        $jenisClass = 'bg-stone-100 text-text-main';
                                         $deskripsi = 'Pelunasan Simpanan Pokok Keanggotaan';
                                     } elseif ($detail->jenis_pembayaran === \App\Models\DetailPembayaran::JENIS_SIMPANAN_WAJIB) {
                                         $jenisLabel = 'Simpanan Wajib';
@@ -67,7 +67,7 @@
                                         $deskripsi = 'Cicilan ke-'.($cicilan?->cicilan_ke ?? '-').' — '.$namaPinjaman.($pinjaman ? ' ('.$pinjaman->nomor_pinjaman.')' : '');
                                     }
                                 @endphp
-                                <div class="px-5 py-3 flex items-center justify-between gap-4 text-sm hover:bg-slate-50/70 transition-colors">
+                                <div class="px-5 py-3 flex items-center justify-between gap-4 text-sm hover:bg-stone-50/70 transition-colors">
                                     <div class="min-w-0">
                                         <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {{ $jenisClass }}">
                                             {{ $jenisLabel }}
@@ -82,7 +82,7 @@
                         </div>
 
                         @if ($pembayaran->catatan)
-                            <div class="px-5 py-3 bg-slate-50 border-t border-surface-border text-xs text-text-muted">
+                            <div class="px-5 py-3 bg-stone-50 border-t border-surface-border text-xs text-text-muted">
                                 <span class="font-medium text-text-main">Catatan:</span> {{ $pembayaran->catatan }}
                             </div>
                         @endif

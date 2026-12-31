@@ -17,27 +17,27 @@
         <section class="rounded-xl bg-brand-primary text-white border border-brand-primary p-6">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
                 <div>
-                    <p class="text-xs font-medium text-slate-300">Validasi Dua Tahap &middot; Tanpa Menulis Data Sebelum Disetujui</p>
+                    <p class="text-xs font-medium text-green-100">Validasi Dua Tahap &middot; Tanpa Menulis Data Sebelum Disetujui</p>
                     <h2 class="mt-1 text-2xl font-semibold tracking-tight text-white">Import Data Excel &amp; CSV</h2>
-                    <p class="mt-1 text-sm text-slate-300 max-w-2xl">
+                    <p class="mt-1 text-sm text-green-100 max-w-2xl">
                         Unggah file .xlsx, .xls, atau .csv (pemisah koma maupun titik koma). Sistem selalu menampilkan pratinjau validasi terlebih dahulu sebelum menyimpan ke database.
                     </p>
                 </div>
 
                 <div class="flex items-center gap-2.5 text-xs shrink-0 flex-wrap">
-                    <div class="rounded-lg bg-slate-700 border border-slate-600 px-3 py-2">
-                        <p class="text-slate-300">Langkah 1</p>
+                    <div class="rounded-lg bg-white/10 border border-white/15 px-3 py-2">
+                        <p class="text-green-100">Langkah 1</p>
                         <p class="font-medium text-white">Unggah File</p>
                     </div>
-                    <span class="text-slate-400">&rarr;</span>
-                    <div class="rounded-lg bg-slate-900/40 border border-slate-600 px-3 py-2">
-                        <p class="text-slate-300">Langkah 2</p>
-                        <p class="font-medium text-slate-200">Pratinjau &amp; Cek</p>
+                    <span class="text-green-200">&rarr;</span>
+                    <div class="rounded-lg bg-black/10 border border-white/15 px-3 py-2">
+                        <p class="text-green-100">Langkah 2</p>
+                        <p class="font-medium text-green-50">Pratinjau &amp; Cek</p>
                     </div>
-                    <span class="text-slate-400">&rarr;</span>
-                    <div class="rounded-lg bg-slate-900/40 border border-slate-600 px-3 py-2">
-                        <p class="text-slate-300">Langkah 3</p>
-                        <p class="font-medium text-slate-200">Simpan &amp; Catat</p>
+                    <span class="text-green-200">&rarr;</span>
+                    <div class="rounded-lg bg-black/10 border border-white/15 px-3 py-2">
+                        <p class="text-green-100">Langkah 3</p>
+                        <p class="font-medium text-green-50">Simpan &amp; Catat</p>
                     </div>
                 </div>
             </div>
@@ -91,7 +91,7 @@
                     <div
                         x-show="jenisImport === 'ANGGOTA_SW' || jenisImport === 'WORKBOOK_LENGKAP'"
                         x-transition
-                        class="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-lg bg-slate-50 border border-surface-border p-4"
+                        class="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-lg bg-stone-50 border border-surface-border p-4"
                     >
                         <div>
                             <label for="mode_import" class="block text-xs font-medium text-text-muted">Mode Simpanan Pokok Default</label>
@@ -143,7 +143,7 @@
                         </div>
                     </div>
 
-                    <div x-show="jenisImport === 'PIUTANG'" x-transition x-cloak class="rounded-lg bg-slate-50 border border-surface-border p-4">
+                    <div x-show="jenisImport === 'PIUTANG'" x-transition x-cloak class="rounded-lg bg-stone-50 border border-surface-border p-4">
                         <label for="tanggal_cut_off_piutang" class="block text-xs font-medium text-text-muted">Tanggal Fallback Jatuh Tempo Cicilan</label>
                         <input
                             id="tanggal_cut_off_piutang"
@@ -160,7 +160,7 @@
                         <label for="file_import" class="block text-xs font-medium text-text-muted">Pilih File (.xlsx, .xls, .csv)</label>
                         <label
                             for="file_import"
-                            class="mt-1.5 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-surface-border hover:border-brand-secondary bg-slate-50 hover:bg-status-success-bg px-6 py-8 text-center cursor-pointer transition-colors"
+                            class="mt-1.5 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-surface-border hover:border-brand-secondary bg-stone-50 hover:bg-status-success-bg px-6 py-8 text-center cursor-pointer transition-colors"
                         >
                             <div class="w-10 h-10 rounded-lg bg-surface-card border border-surface-border text-brand-secondary flex items-center justify-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -209,7 +209,7 @@
 
                     <div class="space-y-3">
                         @foreach ($templates as $jenisKey => $tpl)
-                            <div class="rounded-lg border border-surface-border bg-slate-50 p-3.5 flex items-center justify-between gap-3">
+                            <div class="rounded-lg border border-surface-border bg-stone-50 p-3.5 flex items-center justify-between gap-3">
                                 <div class="min-w-0">
                                     <p class="text-sm font-medium text-text-main truncate">{{ $tpl['sheet_title'] }}</p>
                                     <p class="text-xs tabular-nums text-text-muted truncate">{{ count($tpl['headers']) }} kolom baku</p>
@@ -223,7 +223,7 @@
                                     </a>
                                     <a
                                         href="{{ route('admin.import.template', ['jenis' => $jenisKey, 'format' => 'csv']) }}"
-                                        class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-text-main transition-colors duration-150"
+                                        class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-100 px-2.5 py-1.5 text-xs font-medium text-text-main transition-colors duration-150"
                                     >
                                         .CSV
                                     </a>
@@ -253,7 +253,7 @@
             @else
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-surface-border text-sm">
-                        <thead class="bg-slate-50 text-xs font-medium uppercase tracking-wider text-text-muted">
+                        <thead class="bg-stone-50 text-xs font-medium uppercase tracking-wider text-text-muted">
                             <tr>
                                 <th class="px-5 py-3 text-left">Waktu</th>
                                 <th class="px-5 py-3 text-left">Jenis &amp; File</th>
@@ -265,7 +265,7 @@
                         </thead>
                         <tbody class="divide-y divide-surface-border bg-surface-card">
                             @foreach ($logs as $log)
-                                <tr class="hover:bg-slate-50/70 transition-colors">
+                                <tr class="hover:bg-stone-50/70 transition-colors">
                                     <td class="px-5 py-3.5 text-xs text-text-muted tabular-nums whitespace-nowrap">
                                         {{ $log->created_at->translatedFormat('d M Y, H:i') }}
                                     </td>
@@ -289,7 +289,7 @@
                                     <td class="px-5 py-3.5 text-right whitespace-nowrap">
                                         <a
                                             href="{{ route('admin.import.logs.show', $log) }}"
-                                            class="inline-flex items-center rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-text-main transition-colors duration-150"
+                                            class="inline-flex items-center rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3 py-1.5 text-xs font-medium text-text-main transition-colors duration-150"
                                         >
                                             Lihat Log
                                         </a>

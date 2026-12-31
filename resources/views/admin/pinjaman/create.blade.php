@@ -88,7 +88,7 @@
             </div>
             <a
                 href="{{ route('admin.pinjaman.index') }}"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150 shrink-0"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150 shrink-0"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m12 19-7-7 7-7" />
@@ -221,7 +221,7 @@
                     <div class="pt-4 border-t border-surface-border flex items-center justify-end gap-3">
                         <a
                             href="{{ route('admin.pinjaman.index') }}"
-                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150"
+                            class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150"
                         >
                             Batal
                         </a>
@@ -229,7 +229,7 @@
                             type="button"
                             @click="openConfirmModal()"
                             :disabled="melebihiKas || isSubmitting"
-                            :class="melebihiKas || isSubmitting ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-brand-secondary hover:bg-brand-secondary-hover text-white cursor-pointer'"
+                            :class="melebihiKas || isSubmitting ? 'bg-stone-200 text-stone-500 cursor-not-allowed' : 'bg-brand-secondary hover:bg-brand-secondary-hover text-white cursor-pointer'"
                             class="rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150"
                         >
                             Cairkan Pinjaman &amp; Buat Jadwal
@@ -242,11 +242,11 @@
             <aside class="lg:col-span-5 rounded-xl bg-brand-primary text-white border border-brand-primary p-6 space-y-5 lg:sticky lg:top-20">
                 <div class="flex items-start justify-between gap-2">
                     <div>
-                        <p class="text-xs font-medium text-slate-300">Simulasi Otomatis</p>
+                        <p class="text-xs font-medium text-green-100">Simulasi Otomatis</p>
                         <h3 class="mt-1 text-lg font-semibold text-white">Kalkulator Cicilan</h3>
-                        <p class="text-xs text-slate-300 mt-0.5">Mengikuti jenis pinjaman, pokok, dan tenor yang diisi.</p>
+                        <p class="text-xs text-green-100 mt-0.5">Mengikuti jenis pinjaman, pokok, dan tenor yang diisi.</p>
                     </div>
-                    <div class="w-9 h-9 rounded-lg bg-slate-700 text-slate-100 flex items-center justify-center shrink-0">
+                    <div class="w-9 h-9 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                             <rect width="16" height="20" x="4" y="2" rx="2" />
                             <line x1="8" x2="16" y1="6" y2="6" />
@@ -262,8 +262,8 @@
                     </div>
                 </div>
 
-                <div class="rounded-lg bg-slate-700/60 border border-slate-600 px-4 py-3 text-xs flex items-center justify-between gap-2">
-                    <span class="text-slate-300">Kas Tersedia Saat Ini</span>
+                <div class="rounded-lg bg-white/10 border border-white/15 px-4 py-3 text-xs flex items-center justify-between gap-2">
+                    <span class="text-green-100">Kas Tersedia Saat Ini</span>
                     <span class="tabular-nums font-semibold text-white">{{ format_rupiah($totalKasKoperasi) }}</span>
                 </div>
 
@@ -273,31 +273,31 @@
 
                 <dl class="space-y-3 text-sm">
                     <div class="flex items-center justify-between gap-2">
-                        <dt class="text-slate-300">Pokok Pinjaman</dt>
+                        <dt class="text-green-100">Pokok Pinjaman</dt>
                         <dd class="tabular-nums font-semibold text-white" x-text="formatRp(pokokCents)"></dd>
                     </div>
                     <div class="flex items-center justify-between gap-2">
-                        <dt class="text-slate-300">
+                        <dt class="text-green-100">
                             Margin (<span class="tabular-nums" x-text="persenMargin"></span>%)
                             <span x-show="isExtendedMargin" x-cloak class="ml-1 inline-flex items-center rounded-md bg-brand-accent/20 px-1.5 py-0.5 text-xs font-medium text-amber-200">2x Tenor &gt;10</span>
                         </dt>
                         <dd class="tabular-nums font-semibold text-amber-200" x-text="formatRp(marginCents)"></dd>
                     </div>
-                    <div class="pt-3 border-t border-slate-600 flex items-center justify-between gap-2">
-                        <dt class="font-medium text-slate-200">Total Tagihan</dt>
+                    <div class="pt-3 border-t border-white/15 flex items-center justify-between gap-2">
+                        <dt class="font-medium text-green-50">Total Tagihan</dt>
                         <dd class="tabular-nums text-lg font-semibold text-white" x-text="formatRp(totalTagihanCents)"></dd>
                     </div>
                 </dl>
 
-                <div class="rounded-lg bg-slate-900/50 border border-slate-600 p-4 space-y-1.5">
-                    <p class="text-xs font-medium text-slate-300">
+                <div class="rounded-lg bg-black/15 border border-white/15 p-4 space-y-1.5">
+                    <p class="text-xs font-medium text-green-100">
                         Estimasi Angsuran / Bulan (<span class="tabular-nums" x-text="tenorValid"></span>x)
                     </p>
                     <p class="tabular-nums text-3xl font-semibold text-white" x-text="formatRp(cicilanDasarCents)"></p>
                     <p
                         x-show="cicilanTerakhirCents !== cicilanDasarCents"
                         x-cloak
-                        class="text-xs text-slate-300"
+                        class="text-xs text-green-100"
                     >
                         Cicilan terakhir (ke-<span class="tabular-nums" x-text="tenorValid"></span>):
                         <strong class="tabular-nums text-white" x-text="formatRp(cicilanTerakhirCents)"></strong> (penyesuaian pembulatan).
@@ -312,7 +312,7 @@
             x-cloak
             x-transition.opacity
             @click.self="if (!isSubmitting) { confirmModalOpen = false; }"
-            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40"
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-konfirmasi-pinjaman-title"
@@ -340,7 +340,7 @@
                         @click="if (!isSubmitting) { confirmModalOpen = false; }"
                         :disabled="isSubmitting"
                         aria-label="Tutup modal konfirmasi"
-                        class="rounded-lg p-1 text-text-muted hover:bg-slate-100 hover:text-text-main cursor-pointer disabled:opacity-40"
+                        class="rounded-lg p-1 text-text-muted hover:bg-stone-100 hover:text-text-main cursor-pointer disabled:opacity-40"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 6 6 18" />
@@ -349,7 +349,7 @@
                     </button>
                 </div>
 
-                <dl class="rounded-lg bg-slate-50 border border-surface-border p-4 space-y-2.5 text-sm">
+                <dl class="rounded-lg bg-stone-50 border border-surface-border p-4 space-y-2.5 text-sm">
                     <div class="flex items-start justify-between gap-3">
                         <dt class="text-xs text-text-muted shrink-0">Anggota Penerima</dt>
                         <dd class="text-right font-medium text-text-main" x-text="selectedAnggotaNama"></dd>
@@ -393,7 +393,7 @@
                         type="button"
                         @click="confirmModalOpen = false"
                         :disabled="isSubmitting"
-                        class="rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                        class="rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-4 py-2 text-sm font-medium text-text-main transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         Periksa Kembali
                     </button>

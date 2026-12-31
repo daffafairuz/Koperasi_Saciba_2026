@@ -20,7 +20,7 @@
             </div>
             <a
                 href="{{ route('anggota.simpanan') }}"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150 self-start sm:self-auto"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card hover:bg-stone-50 px-3.5 py-2 text-sm font-medium text-text-main transition-colors duration-150 self-start sm:self-auto"
             >
                 <span>Rincian Simpanan</span>
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -101,11 +101,11 @@
             @else
                 <div class="divide-y divide-surface-border">
                     @foreach ($pembayaranTerakhir as $pembayaran)
-                        <div class="px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+                        <div class="px-5 py-4 flex items-center justify-between gap-4 hover:bg-stone-50/70 transition-colors">
                             <div class="min-w-0">
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <span class="tabular-nums text-sm font-semibold text-text-main">{{ $pembayaran->nomor_transaksi }}</span>
-                                    <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-text-muted">
+                                    <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-text-muted">
                                         {{ $pembayaran->metode_bayar }}
                                     </span>
                                     <span class="inline-flex items-center rounded-md bg-status-success-bg px-2 py-0.5 text-xs font-medium text-status-success-text">
